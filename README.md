@@ -60,43 +60,80 @@
 
 ---
 
-### Flagship Products
+### Flagship Shipped Products
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
-    <img width="100%" src="./assets/projects-dark.svg" alt="Flagship shipped projects" />
-  </picture>
-</div>
+<p align="center">
+  <a href="https://nihongobd.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-nihongobd-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-nihongobd-light.svg" />
+      <img width="49%" src="./assets/proj-nihongobd-dark.svg" alt="NihongoBD — Bangla JLPT N5 & N4 platform" />
+    </picture>
+  </a>
+  <a href="https://creative-career-ai.web.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-career-ai-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-career-ai-light.svg" />
+      <img width="49%" src="./assets/proj-career-ai-dark.svg" alt="Creative Career AI — AI career platform" />
+    </picture>
+  </a>
+</p>
 
-<br />
+<p align="center">
+  <a href="https://speakstep-one.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-speakstep-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-speakstep-light.svg" />
+      <img width="49%" src="./assets/proj-speakstep-dark.svg" alt="SpeakStep AI — Spoken English voice studio" />
+    </picture>
+  </a>
+  <a href="https://daily-bazar-dor-peach.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-bazardor-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-bazardor-light.svg" />
+      <img width="49%" src="./assets/proj-bazardor-dark.svg" alt="Bazar Dor — Daily market price tracker" />
+    </picture>
+  </a>
+</p>
 
-| Product | What It Solves | Core Stack | Links |
-| :--- | :--- | :--- | :--- |
-| **NihongoBD** | Free Bangla-medium JLPT N5 & N4 platform (`1,800+` vocab, `400+` Kanji, speaking quizzes, QR certificates) | `Next.js 16` · `TypeScript` · `MongoDB` · `PWA` | [Live](https://nihongobd.vercel.app) · [Code](https://github.com/JI-REDOY/nihongobd) |
-| **Creative Career AI** | AI career platform with ATS scoring, resume PDF builder, mock interviews & live messaging | `React` · `Node.js` · `Express` · `Socket.IO` | [Live](https://creative-career-ai.web.app) · [FE](https://github.com/JI-REDOY/career-connect-ai) · [BE](https://github.com/JI-REDOY/ai-server) |
-| **SpeakStep AI** | Personal spoken English & interview confidence studio with Gemini TTS, WPM & Bangla coaching | `Next.js 16` · `Gemini AI` · `MongoDB` | [Live](https://speakstep-one.vercel.app) · [Code](https://github.com/JI-REDOY/speakstep) |
-| **Bazar Dor** | Real-time Bangladeshi commodity price tracker across `12` markets & `8` categories | `Next.js 16` · `TypeScript` · `BetterAuth` | [Live](https://daily-bazar-dor-peach.vercel.app) · [Code](https://github.com/JI-REDOY/bazar-dor) |
-| **Bangla News 24** | Full-stack digital news portal with live ticker, category routing & OAuth auth | `Next.js 16` · `TypeScript` · `MongoDB` | [Live](https://bangla-news-24-eta.vercel.app) · [Code](https://github.com/JI-REDOY/bangla-news-24) |
-| **FitLog** | Workout tracker & planner with live stats, bookmarks & client persistence | `Next.js` · `TypeScript` · `Context API` | [Live](https://fit-log-pi-three.vercel.app) · [Code](https://github.com/JI-REDOY/fit-log) |
+<p align="center">
+  <a href="https://bangla-news-24-eta.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-banglanews-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-banglanews-light.svg" />
+      <img width="49%" src="./assets/proj-banglanews-dark.svg" alt="Bangla News 24 — Digital news portal" />
+    </picture>
+  </a>
+  <a href="https://fit-log-pi-three.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-fitlog-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-fitlog-light.svg" />
+      <img width="49%" src="./assets/proj-fitlog-dark.svg" alt="FitLog — Workout tracker & planner" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JI-REDOY/nihongobd"><img src="https://img.shields.io/badge/NihongoBD-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="NihongoBD source" /></a>
+  <a href="https://github.com/JI-REDOY/career-connect-ai"><img src="https://img.shields.io/badge/Career_AI-Frontend-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="Career AI frontend" /></a>
+  <a href="https://github.com/JI-REDOY/ai-server"><img src="https://img.shields.io/badge/Career_AI-Backend-142027?style=flat-square&logo=nodedotjs&logoColor=F59B4C" alt="Career AI backend" /></a>
+  <a href="https://github.com/JI-REDOY/speakstep"><img src="https://img.shields.io/badge/SpeakStep-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="SpeakStep source" /></a>
+  <a href="https://github.com/JI-REDOY/bazar-dor"><img src="https://img.shields.io/badge/Bazar_Dor-Source-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="Bazar Dor source" /></a>
+  <a href="https://github.com/JI-REDOY/bangla-news-24"><img src="https://img.shields.io/badge/Bangla_News_24-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="Bangla News 24 source" /></a>
+  <a href="https://github.com/JI-REDOY/fit-log"><img src="https://img.shields.io/badge/FitLog-Source-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="FitLog source" /></a>
+</p>
 
 ---
 
-### Core Stack
-
-<table align="center" width="100%">
-  <tr>
-    <td align="center" width="50%">
-      <strong>Languages &amp; Frontend</strong><br /><br />
-      <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,vite&perline=8" alt="Frontend technologies" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Backend, Data &amp; Shipping</strong><br /><br />
-      <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,firebase,git,github,vscode,vercel&perline=8" alt="Backend and tools" />
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-header-light.svg" />
+    <img width="100%" src="./assets/stack-header-dark.svg" alt="Core engineering stack" />
+  </picture>
+  <br /><br />
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,tailwind,vite,nodejs,express,mongodb,firebase,git,github,vscode,vercel&perline=16" alt="Full tech stack icons" />
+</div>
 
 ---
 

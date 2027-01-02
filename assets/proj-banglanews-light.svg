@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="148" viewBox="0 0 588 148" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="586.5" height="146.5" rx="18" fill="#FFFFFF" stroke="#D2DFD8" stroke-width="1.5"/>
+  <rect x="0.75" y="26" width="4.5" height="96" rx="2.25" fill="#0F5C56"/>
+  <text x="28" y="46" fill="#0F2622" class="f-sans" font-size="21" font-weight="800" letter-spacing="-0.4">Bangla News 24</text>
+  <rect x="430" y="26" width="134" height="25" rx="12.5" fill="#DDF0E9" stroke="#0F5C56" stroke-opacity="0.28"/>
+  <text x="497" y="42.5" text-anchor="middle" fill="#0F5C56" class="f-mono" font-size="10.2" font-weight="700">LIVE · PORTAL</text>
+  <text x="28" y="79" fill="#4A645E" class="f-sans" font-size="13.8">Full-stack news portal with live ticker, categories &amp; OAuth.</text>
+  <line x1="28" y1="98" x2="564" y2="98" stroke="#E3ECE7"/>
+  <text x="28" y="123" fill="#6E8781" class="f-mono" font-size="11.5">Next.js 16 · TypeScript · MongoDB</text>
+  <text x="564" y="123" text-anchor="end" fill="#0F5C56" class="f-mono" font-size="11.5" font-weight="700">bangla-news-24-eta.vercel.app ↗</text>
+</svg>

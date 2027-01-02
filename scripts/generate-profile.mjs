@@ -93,36 +93,58 @@ const THEMES = {
 
 const PROJECTS = [
   {
+    slug: "nihongobd",
     name: "NihongoBD",
-    tag: "LIVE · JLPT PLATFORM",
+    tag: "LIVE · JLPT",
     accent: "accent",
-    desc: "Bangla JLPT N5/N4 app: 1,800+ vocab, 400+ Kanji & QR certs.",
+    desc: "Free Bangla JLPT N5/N4: 1,800+ vocab, 400+ Kanji & QR certs.",
     stack: "Next.js 16 · TypeScript · MongoDB",
     host: "nihongobd.vercel.app",
   },
   {
+    slug: "career-ai",
     name: "Creative Career AI",
-    tag: "LIVE · AI PLATFORM",
+    tag: "LIVE · AI JOBS",
     accent: "warm",
-    desc: "ATS scoring, AI coach, mock interviews & live job chat.",
+    desc: "ATS resume scoring, AI coach, mock interviews & live chat.",
     stack: "React · Node.js · Express · Socket.IO",
     host: "creative-career-ai.web.app",
   },
   {
+    slug: "speakstep",
     name: "SpeakStep AI",
-    tag: "LIVE · VOICE STUDIO",
+    tag: "LIVE · VOICE",
     accent: "accent",
-    desc: "Spoken English studio with Gemini TTS, WPM & Bangla coach.",
+    desc: "Spoken English studio with Gemini TTS, WPM & Bangla tips.",
     stack: "Next.js 16 · Gemini TTS · MongoDB",
     host: "speakstep-one.vercel.app",
   },
   {
+    slug: "bazardor",
     name: "Bazar Dor",
-    tag: "LIVE · PRICE TRACKER",
+    tag: "LIVE · TRACKER",
     accent: "warm",
     desc: "Daily commodity price tracker across 12 BD markets.",
-    stack: "Next.js 16 · TypeScript · Auth",
+    stack: "Next.js 16 · TypeScript · BetterAuth",
     host: "daily-bazar-dor-peach.vercel.app",
+  },
+  {
+    slug: "banglanews",
+    name: "Bangla News 24",
+    tag: "LIVE · PORTAL",
+    accent: "accent",
+    desc: "Full-stack news portal with live ticker, categories & OAuth.",
+    stack: "Next.js 16 · TypeScript · MongoDB",
+    host: "bangla-news-24-eta.vercel.app",
+  },
+  {
+    slug: "fitlog",
+    name: "FitLog",
+    tag: "LIVE · FITNESS",
+    accent: "warm",
+    desc: "Workout library & planner with bookmarks & local sync.",
+    stack: "Next.js · TypeScript · Context API",
+    host: "fit-log-pi-three.vercel.app",
   },
 ];
 
@@ -575,9 +597,32 @@ function renderActivitySvg(mode, data) {
 </svg>`;
 }
 
+function renderSingleProjectCardSvg(mode, p) {
+  const t = THEMES[mode];
+  const badgeColor = p.accent === "warm" ? t.warm : t.accent;
+  const badgeBg = p.accent === "warm" ? t.warmSoft : t.accentSoft;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="588" height="148" viewBox="0 0 588 148" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="586.5" height="146.5" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  <rect x="0.75" y="26" width="4.5" height="96" rx="2.25" fill="${badgeColor}"/>
+  <text x="28" y="46" fill="${t.ink}" class="f-sans" font-size="21" font-weight="800" letter-spacing="-0.4">${esc(p.name)}</text>
+  <rect x="430" y="26" width="134" height="25" rx="12.5" fill="${badgeBg}" stroke="${badgeColor}" stroke-opacity="0.28"/>
+  <text x="497" y="42.5" text-anchor="middle" fill="${badgeColor}" class="f-mono" font-size="10.2" font-weight="700">${esc(p.tag)}</text>
+  <text x="28" y="79" fill="${t.muted}" class="f-sans" font-size="13.8">${esc(p.desc)}</text>
+  <line x1="28" y1="98" x2="564" y2="98" stroke="${t.borderSoft}"/>
+  <text x="28" y="123" fill="${t.soft}" class="f-mono" font-size="11.5">${esc(p.stack)}</text>
+  <text x="564" y="123" text-anchor="end" fill="${badgeColor}" class="f-mono" font-size="11.5" font-weight="700">${esc(p.host)} ↗</text>
+</svg>`;
+}
+
 function renderProjectsSvg(mode) {
   const t = THEMES[mode];
-  const cards = PROJECTS.map((p, idx) => {
+  const cards = PROJECTS.slice(0, 4).map((p, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const x = 32 + col * 578;
@@ -660,9 +705,44 @@ function renderFooterSvg(mode, stamp) {
 </svg>`;
 }
 
+function renderStackHeaderSvg(mode) {
+  const t = THEMES[mode];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="70.5" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  <rect x="28" y="25" width="6" height="22" rx="3" fill="${t.accent}"/>
+  <text x="48" y="42" fill="${t.ink}" class="f-sans" font-size="16" font-weight="700">Core Engineering Stack</text>
+  <rect x="748" y="21" width="194" height="30" rx="15" fill="${t.accentSoft}"/>
+  <text x="845" y="40" text-anchor="middle" fill="${t.accent}" class="f-mono" font-size="10.5" font-weight="700">FRONTEND &amp; CORE WEB</text>
+  <rect x="954" y="21" width="218" height="30" rx="15" fill="${t.warmSoft}"/>
+  <text x="1063" y="40" text-anchor="middle" fill="${t.warm}" class="f-mono" font-size="10.5" font-weight="700">BACKEND · DATA · SHIPPING</text>
+</svg>`;
+}
+
 async function main() {
-  const data = await fetchLiveGitHubData();
+  const projectsOnly = process.argv.includes("--cards-only");
   const stamp = getDhakaStamp();
+
+  if (projectsOnly) {
+    for (const mode of ["dark", "light"]) {
+      for (const p of PROJECTS) {
+        fs.writeFileSync(
+          path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
+          renderSingleProjectCardSvg(mode, p)
+        );
+      }
+      fs.writeFileSync(path.join(OUT_DIR, `stack-header-${mode}.svg`), renderStackHeaderSvg(mode));
+    }
+    console.log(`[profile-studio] Generated 14 card/header SVGs (preserved live telemetry SVGs).`);
+    return;
+  }
+
+  const data = await fetchLiveGitHubData();
 
   for (const mode of ["dark", "light"]) {
     fs.writeFileSync(path.join(OUT_DIR, `hero-${mode}.svg`), renderHeroSvg(mode, data, stamp));
@@ -671,9 +751,16 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, `projects-${mode}.svg`), renderProjectsSvg(mode));
     fs.writeFileSync(path.join(OUT_DIR, `milestones-${mode}.svg`), renderMilestonesSvg(mode, data));
     fs.writeFileSync(path.join(OUT_DIR, `footer-${mode}.svg`), renderFooterSvg(mode, stamp));
+    fs.writeFileSync(path.join(OUT_DIR, `stack-header-${mode}.svg`), renderStackHeaderSvg(mode));
+    for (const p of PROJECTS) {
+      fs.writeFileSync(
+        path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
+        renderSingleProjectCardSvg(mode, p)
+      );
+    }
   }
 
-  console.log(`[profile-studio] Generated 12 SVG assets (${data.source}) in ${OUT_DIR}`);
+  console.log(`[profile-studio] Generated 26 SVG assets (${data.source}) in ${OUT_DIR}`);
 }
 
 main().catch((err) => {
