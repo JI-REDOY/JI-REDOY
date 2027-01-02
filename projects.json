@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "bechedaw",
+    "name": "BecheDaw",
+    "tag": "LIVE · MARKETPLACE",
+    "accent": "warm",
+    "desc": "Verified BD buy & sell marketplace with Stripe & AI help.",
+    "stack": "Next.js 15 · Express 5 · MongoDB",
+    "host": "bechedaw.com",
+    "liveUrl": "https://bechedaw.com",
+    "links": [
+      { "label": "BecheDaw", "sub": "FE", "url": "https://github.com/JI-REDOY/bechedaw-client", "color": "F59B4C" },
+      { "label": "BecheDaw", "sub": "BE", "url": "https://github.com/JI-REDOY/bechedaw-server", "color": "F59B4C", "logo": "nodedotjs" }
+    ]
+  },
+  {
+    "slug": "fixlab",
+    "name": "FixLab",
+    "tag": "LIVE · SERVICES",
+    "accent": "accent",
+    "desc": "Role-based device repair booking & service dashboard app.",
+    "stack": "Next.js 16 · Express · MongoDB",
+    "host": "fixlab.vercel.app",
+    "liveUrl": "https://fixlab.vercel.app",
+    "links": [
+      { "label": "FixLab", "sub": "FE", "url": "https://github.com/JI-REDOY/fixlab-client", "color": "4FD1BE" },
+      { "label": "FixLab", "sub": "BE", "url": "https://github.com/JI-REDOY/fixlab-server", "color": "4FD1BE", "logo": "nodedotjs" }
+    ]
+  },
+  {
+    "slug": "studiospace",
+    "name": "StudioSpace",
+    "tag": "LIVE · BOOKING",
+    "accent": "warm",
+    "desc": "Hourly booking platform for creative photography & audio studios.",
+    "stack": "Next.js 16 · BetterAuth · MongoDB",
+    "host": "studioclient.vercel.app",
+    "liveUrl": "https://studioclient.vercel.app",
+    "links": [
+      { "label": "StudioSpace", "sub": "FE", "url": "https://github.com/JI-REDOY/studioclient", "color": "F59B4C" },
+      { "label": "StudioSpace", "sub": "BE", "url": "https://github.com/JI-REDOY/studioserver", "color": "F59B4C", "logo": "nodedotjs" }
+    ]
+  },
+  {
+    "slug": "nihongobd",
+    "name": "NihongoBD",
+    "tag": "LIVE · JLPT",
+    "accent": "accent",
+    "desc": "Free Bangla JLPT N5/N4: 1,800+ vocab, 400+ Kanji & QR certs.",
+    "stack": "Next.js 16 · TypeScript · PWA",
+    "host": "nihongobd.vercel.app",
+    "liveUrl": "https://nihongobd.vercel.app",
+    "links": [
+      { "label": "NihongoBD", "sub": "Source", "url": "https://github.com/JI-REDOY/nihongobd", "color": "4FD1BE" }
+    ]
+  },
+  {
+    "slug": "banglanews",
+    "name": "Bangla News 24",
+    "tag": "LIVE · PORTAL",
+    "accent": "warm",
+    "desc": "Full-stack news portal with live ticker, categories & OAuth.",
+    "stack": "Next.js 16 · TypeScript · MongoDB",
+    "host": "bangla-news-24-eta.vercel.app",
+    "liveUrl": "https://bangla-news-24-eta.vercel.app",
+    "links": [
+      { "label": "Bangla News", "sub": "Source", "url": "https://github.com/JI-REDOY/bangla-news-24", "color": "F59B4C" }
+    ]
+  },
+  {
+    "slug": "career-ai",
+    "name": "Creative Career AI",
+    "tag": "LIVE · AI JOBS",
+    "accent": "accent",
+    "desc": "ATS resume scoring, AI coach, mock interviews & live chat.",
+    "stack": "React · Node.js · Socket.IO",
+    "host": "creative-career-ai.web.app",
+    "liveUrl": "https://creative-career-ai.web.app",
+    "links": [
+      { "label": "Career AI", "sub": "FE", "url": "https://github.com/JI-REDOY/career-connect-ai", "color": "4FD1BE" },
+      { "label": "Career AI", "sub": "BE", "url": "https://github.com/JI-REDOY/ai-server", "color": "4FD1BE", "logo": "nodedotjs" }
+    ]
+  }
+]

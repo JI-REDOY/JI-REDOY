@@ -4,7 +4,13 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_OWNER || "JI-REDOY";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const OUT_DIR = path.resolve(process.cwd(), "assets");
+const PROJECTS_FILE = path.resolve(process.cwd(), "projects.json");
+const README_FILE = path.resolve(process.cwd(), "README.md");
 fs.mkdirSync(OUT_DIR, { recursive: true });
+
+function loadProjects() {
+  return JSON.parse(fs.readFileSync(PROJECTS_FILE, "utf8"));
+}
 
 // Real baseline fallback (used only when running locally without GITHUB_TOKEN).
 // In GitHub Actions, live GraphQL + REST API overwrite every single field automatically.
@@ -91,62 +97,49 @@ const THEMES = {
   },
 };
 
-const PROJECTS = [
-  {
-    slug: "nihongobd",
-    name: "NihongoBD",
-    tag: "LIVE · JLPT",
-    accent: "accent",
-    desc: "Free Bangla JLPT N5/N4: 1,800+ vocab, 400+ Kanji & QR certs.",
-    stack: "Next.js 16 · TypeScript · MongoDB",
-    host: "nihongobd.vercel.app",
-  },
-  {
-    slug: "career-ai",
-    name: "Creative Career AI",
-    tag: "LIVE · AI JOBS",
-    accent: "warm",
-    desc: "ATS resume scoring, AI coach, mock interviews & live chat.",
-    stack: "React · Node.js · Express · Socket.IO",
-    host: "creative-career-ai.web.app",
-  },
-  {
-    slug: "speakstep",
-    name: "SpeakStep AI",
-    tag: "LIVE · VOICE",
-    accent: "accent",
-    desc: "Spoken English studio with Gemini TTS, WPM & Bangla tips.",
-    stack: "Next.js 16 · Gemini TTS · MongoDB",
-    host: "speakstep-one.vercel.app",
-  },
-  {
-    slug: "bazardor",
-    name: "Bazar Dor",
-    tag: "LIVE · TRACKER",
-    accent: "warm",
-    desc: "Daily commodity price tracker across 12 BD markets.",
-    stack: "Next.js 16 · TypeScript · BetterAuth",
-    host: "daily-bazar-dor-peach.vercel.app",
-  },
-  {
-    slug: "banglanews",
-    name: "Bangla News 24",
-    tag: "LIVE · PORTAL",
-    accent: "accent",
-    desc: "Full-stack news portal with live ticker, categories & OAuth.",
-    stack: "Next.js 16 · TypeScript · MongoDB",
-    host: "bangla-news-24-eta.vercel.app",
-  },
-  {
-    slug: "fitlog",
-    name: "FitLog",
-    tag: "LIVE · FITNESS",
-    accent: "warm",
-    desc: "Workout library & planner with bookmarks & local sync.",
-    stack: "Next.js · TypeScript · Context API",
-    host: "fit-log-pi-three.vercel.app",
-  },
-];
+const PROJECTS_START = "<!-- PROJECTS:START -->";
+const PROJECTS_END = "<!-- PROJECTS:END -->";
+
+function buildProjectsReadmeBlock(projects) {
+  const rows = [];
+  for (let i = 0; i < projects.length; i += 2) {
+    const pair = projects.slice(i, i + 2);
+    const cells = pair
+      .map(
+        (p) =>
+          `<a href="${p.liveUrl}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-${p.slug}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-${p.slug}-light.svg" /><img width="49%" src="./assets/proj-${p.slug}-dark.svg" alt="${esc(p.name)} — ${esc(p.desc)}" /></picture></a>`
+      )
+      .join("&#32;");
+    rows.push(`<p align="center">${cells}</p>`);
+  }
+
+  const allLinks = projects.flatMap((p) => p.links || []);
+  const rowBreak = Math.ceil(allLinks.length / 2);
+  const badgeTag = (l) => {
+    const label = encodeURIComponent(l.label).replace(/-/g, "--");
+    const sub = encodeURIComponent(l.sub || "Source").replace(/-/g, "--");
+    const logo = l.logo || "github";
+    const color = l.color || "4FD1BE";
+    return `<a href="${l.url}"><img src="https://img.shields.io/badge/${label}-${sub}-142027?style=flat-square&logo=${logo}&logoColor=${color}" alt="${esc(l.label)} ${esc(l.sub || "Source")}" /></a>`;
+  };
+  const badgeRow1 = allLinks.slice(0, rowBreak).map(badgeTag).join(" ");
+  const badgeRow2 = allLinks.slice(rowBreak).map(badgeTag).join(" ");
+
+  return `${PROJECTS_START}\n${rows.join("\n\n")}\n\n<p align="center">\n  ${badgeRow1}\n  <br />\n  ${badgeRow2}\n</p>\n${PROJECTS_END}`;
+}
+
+function updateReadmeProjects(projects) {
+  if (!fs.existsSync(README_FILE)) return;
+  const current = fs.readFileSync(README_FILE, "utf8");
+  const startIdx = current.indexOf(PROJECTS_START);
+  const endIdx = current.indexOf(PROJECTS_END);
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) return;
+  const next =
+    current.slice(0, startIdx) +
+    buildProjectsReadmeBlock(projects) +
+    current.slice(endIdx + PROJECTS_END.length);
+  fs.writeFileSync(README_FILE, next, "utf8");
+}
 
 function esc(value) {
   return String(value)
@@ -620,9 +613,9 @@ function renderSingleProjectCardSvg(mode, p) {
 </svg>`;
 }
 
-function renderProjectsSvg(mode) {
+function renderProjectsSvg(mode, projects) {
   const t = THEMES[mode];
-  const cards = PROJECTS.slice(0, 4).map((p, idx) => {
+  const cards = projects.slice(0, 4).map((p, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const x = 32 + col * 578;
@@ -725,20 +718,35 @@ function renderStackHeaderSvg(mode) {
 }
 
 async function main() {
+  const projects = loadProjects();
   const projectsOnly = process.argv.includes("--cards-only");
   const stamp = getDhakaStamp();
 
-  if (projectsOnly) {
-    for (const mode of ["dark", "light"]) {
-      for (const p of PROJECTS) {
-        fs.writeFileSync(
-          path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
-          renderSingleProjectCardSvg(mode, p)
-        );
-      }
-      fs.writeFileSync(path.join(OUT_DIR, `stack-header-${mode}.svg`), renderStackHeaderSvg(mode));
+  // Remove stale proj-*.svg files when projects.json changes
+  const validProjFiles = new Set();
+  for (const p of projects) {
+    validProjFiles.add(`proj-${p.slug}-dark.svg`);
+    validProjFiles.add(`proj-${p.slug}-light.svg`);
+  }
+  for (const f of fs.readdirSync(OUT_DIR)) {
+    if (f.startsWith("proj-") && f.endsWith(".svg") && !validProjFiles.has(f)) {
+      fs.unlinkSync(path.join(OUT_DIR, f));
     }
-    console.log(`[profile-studio] Generated 14 card/header SVGs (preserved live telemetry SVGs).`);
+  }
+
+  for (const mode of ["dark", "light"]) {
+    for (const p of projects) {
+      fs.writeFileSync(
+        path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
+        renderSingleProjectCardSvg(mode, p)
+      );
+    }
+    fs.writeFileSync(path.join(OUT_DIR, `stack-header-${mode}.svg`), renderStackHeaderSvg(mode));
+  }
+  updateReadmeProjects(projects);
+
+  if (projectsOnly) {
+    console.log(`[profile-studio] Synced ${projects.length * 2} project cards + stack headers + README.md.`);
     return;
   }
 
@@ -748,19 +756,12 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, `hero-${mode}.svg`), renderHeroSvg(mode, data, stamp));
     fs.writeFileSync(path.join(OUT_DIR, `bento-stats-${mode}.svg`), renderBentoStatsSvg(mode, data));
     fs.writeFileSync(path.join(OUT_DIR, `activity-${mode}.svg`), renderActivitySvg(mode, data));
-    fs.writeFileSync(path.join(OUT_DIR, `projects-${mode}.svg`), renderProjectsSvg(mode));
+    fs.writeFileSync(path.join(OUT_DIR, `projects-${mode}.svg`), renderProjectsSvg(mode, projects));
     fs.writeFileSync(path.join(OUT_DIR, `milestones-${mode}.svg`), renderMilestonesSvg(mode, data));
     fs.writeFileSync(path.join(OUT_DIR, `footer-${mode}.svg`), renderFooterSvg(mode, stamp));
-    fs.writeFileSync(path.join(OUT_DIR, `stack-header-${mode}.svg`), renderStackHeaderSvg(mode));
-    for (const p of PROJECTS) {
-      fs.writeFileSync(
-        path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
-        renderSingleProjectCardSvg(mode, p)
-      );
-    }
   }
 
-  console.log(`[profile-studio] Generated 26 SVG assets (${data.source}) in ${OUT_DIR}`);
+  console.log(`[profile-studio] Generated all SVG assets + synced README.md (${data.source}).`);
 }
 
 main().catch((err) => {

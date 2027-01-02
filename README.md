@@ -62,65 +62,22 @@
 
 ### Flagship Shipped Products
 
-<p align="center">
-  <a href="https://nihongobd.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-nihongobd-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-nihongobd-light.svg" />
-      <img width="49%" src="./assets/proj-nihongobd-dark.svg" alt="NihongoBD — Bangla JLPT N5 & N4 platform" />
-    </picture>
-  </a>
-  <a href="https://creative-career-ai.web.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-career-ai-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-career-ai-light.svg" />
-      <img width="49%" src="./assets/proj-career-ai-dark.svg" alt="Creative Career AI — AI career platform" />
-    </picture>
-  </a>
-</p>
+<!-- PROJECTS:START -->
+<p align="center"><a href="https://bechedaw.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-bechedaw-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-bechedaw-light.svg" /><img width="49%" src="./assets/proj-bechedaw-dark.svg" alt="BecheDaw — Verified BD buy &amp; sell marketplace with Stripe &amp; AI help." /></picture></a>&#32;<a href="https://fixlab.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-fixlab-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-fixlab-light.svg" /><img width="49%" src="./assets/proj-fixlab-dark.svg" alt="FixLab — Role-based device repair booking &amp; service dashboard app." /></picture></a></p>
+
+<p align="center"><a href="https://studioclient.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-studiospace-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-studiospace-light.svg" /><img width="49%" src="./assets/proj-studiospace-dark.svg" alt="StudioSpace — Hourly booking platform for creative photography &amp; audio studios." /></picture></a>&#32;<a href="https://nihongobd.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-nihongobd-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-nihongobd-light.svg" /><img width="49%" src="./assets/proj-nihongobd-dark.svg" alt="NihongoBD — Free Bangla JLPT N5/N4: 1,800+ vocab, 400+ Kanji &amp; QR certs." /></picture></a></p>
+
+<p align="center"><a href="https://bangla-news-24-eta.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-banglanews-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-banglanews-light.svg" /><img width="49%" src="./assets/proj-banglanews-dark.svg" alt="Bangla News 24 — Full-stack news portal with live ticker, categories &amp; OAuth." /></picture></a>&#32;<a href="https://creative-career-ai.web.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-career-ai-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-career-ai-light.svg" /><img width="49%" src="./assets/proj-career-ai-dark.svg" alt="Creative Career AI — ATS resume scoring, AI coach, mock interviews &amp; live chat." /></picture></a></p>
 
 <p align="center">
-  <a href="https://speakstep-one.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-speakstep-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-speakstep-light.svg" />
-      <img width="49%" src="./assets/proj-speakstep-dark.svg" alt="SpeakStep AI — Spoken English voice studio" />
-    </picture>
-  </a>
-  <a href="https://daily-bazar-dor-peach.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-bazardor-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-bazardor-light.svg" />
-      <img width="49%" src="./assets/proj-bazardor-dark.svg" alt="Bazar Dor — Daily market price tracker" />
-    </picture>
-  </a>
+  <a href="https://github.com/JI-REDOY/bechedaw-client"><img src="https://img.shields.io/badge/BecheDaw-FE-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="BecheDaw FE" /></a> <a href="https://github.com/JI-REDOY/bechedaw-server"><img src="https://img.shields.io/badge/BecheDaw-BE-142027?style=flat-square&logo=nodedotjs&logoColor=F59B4C" alt="BecheDaw BE" /></a> <a href="https://github.com/JI-REDOY/fixlab-client"><img src="https://img.shields.io/badge/FixLab-FE-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="FixLab FE" /></a> <a href="https://github.com/JI-REDOY/fixlab-server"><img src="https://img.shields.io/badge/FixLab-BE-142027?style=flat-square&logo=nodedotjs&logoColor=4FD1BE" alt="FixLab BE" /></a> <a href="https://github.com/JI-REDOY/studioclient"><img src="https://img.shields.io/badge/StudioSpace-FE-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="StudioSpace FE" /></a>
+  <br />
+  <a href="https://github.com/JI-REDOY/studioserver"><img src="https://img.shields.io/badge/StudioSpace-BE-142027?style=flat-square&logo=nodedotjs&logoColor=F59B4C" alt="StudioSpace BE" /></a> <a href="https://github.com/JI-REDOY/nihongobd"><img src="https://img.shields.io/badge/NihongoBD-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="NihongoBD Source" /></a> <a href="https://github.com/JI-REDOY/bangla-news-24"><img src="https://img.shields.io/badge/Bangla%20News-Source-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="Bangla News Source" /></a> <a href="https://github.com/JI-REDOY/career-connect-ai"><img src="https://img.shields.io/badge/Career%20AI-FE-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="Career AI FE" /></a> <a href="https://github.com/JI-REDOY/ai-server"><img src="https://img.shields.io/badge/Career%20AI-BE-142027?style=flat-square&logo=nodedotjs&logoColor=4FD1BE" alt="Career AI BE" /></a>
 </p>
+<!-- PROJECTS:END -->
 
 <p align="center">
-  <a href="https://bangla-news-24-eta.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-banglanews-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-banglanews-light.svg" />
-      <img width="49%" src="./assets/proj-banglanews-dark.svg" alt="Bangla News 24 — Digital news portal" />
-    </picture>
-  </a>
-  <a href="https://fit-log-pi-three.vercel.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-fitlog-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-fitlog-light.svg" />
-      <img width="49%" src="./assets/proj-fitlog-dark.svg" alt="FitLog — Workout tracker & planner" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/JI-REDOY/nihongobd"><img src="https://img.shields.io/badge/NihongoBD-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="NihongoBD source" /></a>
-  <a href="https://github.com/JI-REDOY/career-connect-ai"><img src="https://img.shields.io/badge/Career_AI-Frontend-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="Career AI frontend" /></a>
-  <a href="https://github.com/JI-REDOY/ai-server"><img src="https://img.shields.io/badge/Career_AI-Backend-142027?style=flat-square&logo=nodedotjs&logoColor=F59B4C" alt="Career AI backend" /></a>
-  <a href="https://github.com/JI-REDOY/speakstep"><img src="https://img.shields.io/badge/SpeakStep-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="SpeakStep source" /></a>
-  <a href="https://github.com/JI-REDOY/bazar-dor"><img src="https://img.shields.io/badge/Bazar_Dor-Source-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="Bazar Dor source" /></a>
-  <a href="https://github.com/JI-REDOY/bangla-news-24"><img src="https://img.shields.io/badge/Bangla_News_24-Source-142027?style=flat-square&logo=github&logoColor=4FD1BE" alt="Bangla News 24 source" /></a>
-  <a href="https://github.com/JI-REDOY/fit-log"><img src="https://img.shields.io/badge/FitLog-Source-142027?style=flat-square&logo=github&logoColor=F59B4C" alt="FitLog source" /></a>
+  <sub>More live builds: <a href="https://speakstep-one.vercel.app">SpeakStep AI</a> · <a href="https://daily-bazar-dor-peach.vercel.app">Bazar Dor</a> · <a href="https://fit-log-pi-three.vercel.app">FitLog</a></sub>
 </p>
 
 ---
