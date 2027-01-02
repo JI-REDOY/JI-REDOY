@@ -4,9 +4,15 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_OWNER || "JI-REDOY";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const OUT_DIR = path.resolve(process.cwd(), "assets");
+const LOGO_FILE = path.resolve(OUT_DIR, "brand-logo-white.png");
 const PROJECTS_FILE = path.resolve(process.cwd(), "projects.json");
 const README_FILE = path.resolve(process.cwd(), "README.md");
 fs.mkdirSync(OUT_DIR, { recursive: true });
+
+function loadBrandLogoDataUri() {
+  if (!fs.existsSync(LOGO_FILE)) return "";
+  return `data:image/png;base64,${fs.readFileSync(LOGO_FILE).toString("base64")}`;
+}
 
 function loadProjects() {
   return JSON.parse(fs.readFileSync(PROJECTS_FILE, "utf8"));
@@ -407,6 +413,10 @@ async function fetchLiveGitHubData() {
 
 function renderHeroSvg(mode, data, stamp) {
   const t = THEMES[mode];
+  const logoDataUri = loadBrandLogoDataUri();
+  const logoMark = logoDataUri
+    ? `<image x="55" y="51" width="32" height="36" preserveAspectRatio="xMidYMid meet" href="${logoDataUri}"/>`
+    : `<text x="71" y="77" text-anchor="middle" fill="#FFFFFF" class="f-sans" font-size="22" font-weight="800" letter-spacing="-1">JI</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" fill="none">
   <defs>
     <pattern id="dots-${mode}" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -442,9 +452,9 @@ function renderHeroSvg(mode, data, stamp) {
   <rect x="44" y="0.75" width="140" height="3.5" rx="2" fill="${t.accent}"/>
   <rect x="190" y="0.75" width="38" height="3.5" rx="2" fill="${t.warm}"/>
 
-  <!-- Left: Monogram + Identity -->
+  <!-- Left: Portfolio Brand Mark + Identity -->
   <rect x="44" y="42" width="54" height="54" rx="15" fill="url(#logoGrad-${mode})"/>
-  <text x="71" y="77" text-anchor="middle" fill="#FFFFFF" class="f-sans" font-size="22" font-weight="800" letter-spacing="-1">JI</text>
+  ${logoMark}
 
   <text x="114" y="64" fill="${t.ink}" class="f-mono" font-size="13" font-weight="600" letter-spacing="1.4">GITHUB.COM/${esc(data.login)}</text>
   <rect x="114" y="74" width="166" height="24" rx="12" fill="${t.accentSoft}" stroke="${t.accent}" stroke-opacity="0.35"/>
