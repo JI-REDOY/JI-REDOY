@@ -20,7 +20,7 @@
   <rect x="34" y="26" width="6" height="20" rx="3" fill="#F59B4C"/>
   <text x="52" y="42" fill="#ECF4F1" class="f-sans" font-size="16" font-weight="700">365-Day Contribution Matrix</text>
   <rect x="780" y="22" width="386" height="28" rx="14" fill="#113031" stroke="#4FD1BE" stroke-opacity="0.28"/>
-  <text x="973" y="40" text-anchor="middle" fill="#4FD1BE" class="f-mono" font-size="10.6" font-weight="700">397 CONTRIBUTIONS · 53 WEEKS · GROWS TO 14</text>
+  <text x="973" y="40" text-anchor="middle" fill="#4FD1BE" class="f-mono" font-size="10.6" font-weight="700">398 CONTRIBUTIONS · 53 WEEKS · GROWS TO 14</text>
 
   <!-- Month labels -->
   <text x="88" y="74" fill="#5B7571" class="f-mono" font-size="10.5">Dec</text>
@@ -437,7 +437,7 @@
   </rect>
 
   <!-- Footer stats and legend -->
-  <text x="88" y="266" fill="#87A19D" class="f-mono" font-size="11">ACTIVE DAYS: 47/365   ·   PEAK DAY: 54   ·   AVG/WEEK: 7</text>
+  <text x="88" y="266" fill="#87A19D" class="f-mono" font-size="11">ACTIVE DAYS: 47/365   ·   PEAK DAY: 54   ·   AVG/WEEK: 8</text>
   <text x="1044" y="266" text-anchor="end" fill="#5B7571" class="f-mono" font-size="10.5">Less</text>
   <rect x="1052" y="256" width="12" height="12" rx="3" fill="#16232B"/><rect x="1068" y="256" width="12" height="12" rx="3" fill="#114140"/><rect x="1084" y="256" width="12" height="12" rx="3" fill="#1B7068"/><rect x="1100" y="256" width="12" height="12" rx="3" fill="#2BA69A"/><rect x="1116" y="256" width="12" height="12" rx="3" fill="#4FD1BE"/>
   <text x="1136" y="266" fill="#5B7571" class="f-mono" font-size="10.5">More</text>
