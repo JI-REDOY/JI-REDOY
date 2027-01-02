@@ -13,8 +13,8 @@
     <rect x="32" y="78" width="4" height="88" rx="2" fill="#0F5C56"/>
     <text x="56" y="96" fill="#0F2622" class="f-sans" font-size="20" font-weight="800" letter-spacing="-0.4">NihongoBD</text>
     <rect x="412" y="78" width="156" height="24" rx="12" fill="#DDF0E9"/>
-    <text x="490" y="94" text-anchor="middle" fill="#0F5C56" class="f-mono" font-size="10" font-weight="700">LIVE · JLPT PLATFORM</text>
-    <text x="56" y="126" fill="#4A645E" class="f-sans" font-size="13.5">Bangla JLPT N5/N4 app: 1,800+ vocab, 400+ Kanji &amp; QR certs.</text>
+    <text x="490" y="94" text-anchor="middle" fill="#0F5C56" class="f-mono" font-size="10" font-weight="700">LIVE · JLPT</text>
+    <text x="56" y="126" fill="#4A645E" class="f-sans" font-size="13.5">Free Bangla JLPT N5/N4: 1,800+ vocab, 400+ Kanji &amp; QR certs.</text>
     <text x="56" y="162" fill="#6E8781" class="f-mono" font-size="11.5">Next.js 16 · TypeScript · MongoDB</text>
     <text x="568" y="162" text-anchor="end" fill="#0F5C56" class="f-mono" font-size="11.5" font-weight="600">nihongobd.vercel.app ↗</text>
 
@@ -22,8 +22,8 @@
     <rect x="610" y="78" width="4" height="88" rx="2" fill="#D9772B"/>
     <text x="634" y="96" fill="#0F2622" class="f-sans" font-size="20" font-weight="800" letter-spacing="-0.4">Creative Career AI</text>
     <rect x="990" y="78" width="156" height="24" rx="12" fill="#FCEEE0"/>
-    <text x="1068" y="94" text-anchor="middle" fill="#D9772B" class="f-mono" font-size="10" font-weight="700">LIVE · AI PLATFORM</text>
-    <text x="634" y="126" fill="#4A645E" class="f-sans" font-size="13.5">ATS scoring, AI coach, mock interviews &amp; live job chat.</text>
+    <text x="1068" y="94" text-anchor="middle" fill="#D9772B" class="f-mono" font-size="10" font-weight="700">LIVE · AI JOBS</text>
+    <text x="634" y="126" fill="#4A645E" class="f-sans" font-size="13.5">ATS resume scoring, AI coach, mock interviews &amp; live chat.</text>
     <text x="634" y="162" fill="#6E8781" class="f-mono" font-size="11.5">React · Node.js · Express · Socket.IO</text>
     <text x="1146" y="162" text-anchor="end" fill="#D9772B" class="f-mono" font-size="11.5" font-weight="600">creative-career-ai.web.app ↗</text>
 
@@ -31,8 +31,8 @@
     <rect x="32" y="222" width="4" height="88" rx="2" fill="#0F5C56"/>
     <text x="56" y="240" fill="#0F2622" class="f-sans" font-size="20" font-weight="800" letter-spacing="-0.4">SpeakStep AI</text>
     <rect x="412" y="222" width="156" height="24" rx="12" fill="#DDF0E9"/>
-    <text x="490" y="238" text-anchor="middle" fill="#0F5C56" class="f-mono" font-size="10" font-weight="700">LIVE · VOICE STUDIO</text>
-    <text x="56" y="270" fill="#4A645E" class="f-sans" font-size="13.5">Spoken English studio with Gemini TTS, WPM &amp; Bangla coach.</text>
+    <text x="490" y="238" text-anchor="middle" fill="#0F5C56" class="f-mono" font-size="10" font-weight="700">LIVE · VOICE</text>
+    <text x="56" y="270" fill="#4A645E" class="f-sans" font-size="13.5">Spoken English studio with Gemini TTS, WPM &amp; Bangla tips.</text>
     <text x="56" y="306" fill="#6E8781" class="f-mono" font-size="11.5">Next.js 16 · Gemini TTS · MongoDB</text>
     <text x="568" y="306" text-anchor="end" fill="#0F5C56" class="f-mono" font-size="11.5" font-weight="600">speakstep-one.vercel.app ↗</text>
 
@@ -40,8 +40,8 @@
     <rect x="610" y="222" width="4" height="88" rx="2" fill="#D9772B"/>
     <text x="634" y="240" fill="#0F2622" class="f-sans" font-size="20" font-weight="800" letter-spacing="-0.4">Bazar Dor</text>
     <rect x="990" y="222" width="156" height="24" rx="12" fill="#FCEEE0"/>
-    <text x="1068" y="238" text-anchor="middle" fill="#D9772B" class="f-mono" font-size="10" font-weight="700">LIVE · PRICE TRACKER</text>
+    <text x="1068" y="238" text-anchor="middle" fill="#D9772B" class="f-mono" font-size="10" font-weight="700">LIVE · TRACKER</text>
     <text x="634" y="270" fill="#4A645E" class="f-sans" font-size="13.5">Daily commodity price tracker across 12 BD markets.</text>
-    <text x="634" y="306" fill="#6E8781" class="f-mono" font-size="11.5">Next.js 16 · TypeScript · Auth</text>
+    <text x="634" y="306" fill="#6E8781" class="f-mono" font-size="11.5">Next.js 16 · TypeScript · BetterAuth</text>
     <text x="1146" y="306" text-anchor="end" fill="#D9772B" class="f-mono" font-size="11.5" font-weight="600">daily-bazar-dor-peach.vercel.app ↗</text>
 </svg>
