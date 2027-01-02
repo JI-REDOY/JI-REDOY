@@ -14,16 +14,16 @@
 
   <!-- Header -->
   <text x="36" y="32" fill="#F4F4F6" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1.4">01 / ENGINEERING TELEMETRY</text>
-  <text x="1164" y="32" text-anchor="end" fill="#10B981" class="f-mono" font-size="10.5">LOCAL SNAPSHOT · ACTIONS AUTO-SYNCS</text>
+  <text x="1164" y="32" text-anchor="end" fill="#10B981" class="f-mono" font-size="10.5">LIVE GITHUB GRAPHQL SYNC</text>
 
   
       <text x="36" y="84" fill="#666672" class="f-mono" font-size="10.2" font-weight="700" letter-spacing="0.9">ALL-TIME CONTRIBS</text>
-      <text x="36" y="122" fill="#10B981" class="f-sans" font-size="36" font-weight="800" letter-spacing="-1.4">533</text>
+      <text x="36" y="122" fill="#10B981" class="f-sans" font-size="36" font-weight="800" letter-spacing="-1.4">541</text>
       <text x="36" y="141" fill="#9A9AA6" class="f-sans" font-size="12">Since account start</text>
 
       <text x="280" y="84" fill="#666672" class="f-mono" font-size="10.2" font-weight="700" letter-spacing="0.9">LAST 365 DAYS</text>
-      <text x="280" y="122" fill="#F4F4F6" class="f-sans" font-size="36" font-weight="800" letter-spacing="-1.4">394</text>
-      <text x="280" y="141" fill="#9A9AA6" class="f-sans" font-size="12">366 commits</text>
+      <text x="280" y="122" fill="#F4F4F6" class="f-sans" font-size="36" font-weight="800" letter-spacing="-1.4">395</text>
+      <text x="280" y="141" fill="#9A9AA6" class="f-sans" font-size="12">367 commits</text>
 
       <text x="36" y="178" fill="#666672" class="f-mono" font-size="10.2" font-weight="700" letter-spacing="0.9">PEAK MONTH</text>
       <text x="36" y="216" fill="#E5C07B" class="f-sans" font-size="36" font-weight="800" letter-spacing="-1.4">218</text>
@@ -64,7 +64,7 @@
   <text x="1164" y="84" text-anchor="end" fill="#E5C07B" class="f-mono" font-size="10.2" font-weight="700">PEAK 218</text>
   
       <rect x="918" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
-      <rect x="918" y="200" width="8" height="4" rx="4" fill="#25252C"/>
+      <rect x="918" y="194" width="8" height="10" rx="4" fill="#10B981"/>
       <text x="922" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">F</text>
 
       <rect x="939" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
@@ -84,7 +84,7 @@
       <text x="1006" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">J</text>
 
       <rect x="1023" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
-      <rect x="1023" y="200" width="8" height="4" rx="4" fill="#25252C"/>
+      <rect x="1023" y="194" width="8" height="10" rx="4" fill="#10B981"/>
       <text x="1027" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">J</text>
 
       <rect x="1044" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
@@ -92,15 +92,15 @@
       <text x="1048" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">A</text>
 
       <rect x="1065" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
-      <rect x="1065" y="200" width="8" height="4" rx="4" fill="#25252C"/>
+      <rect x="1065" y="194" width="8" height="10" rx="4" fill="#10B981"/>
       <text x="1069" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">S</text>
 
       <rect x="1086" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
-      <rect x="1086" y="200" width="8" height="4" rx="4" fill="#25252C"/>
+      <rect x="1086" y="194" width="8" height="10" rx="4" fill="#10B981"/>
       <text x="1090" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">O</text>
 
       <rect x="1107" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
-      <rect x="1107" y="171" width="8" height="33" rx="4" fill="#10B981"/>
+      <rect x="1107" y="164" width="8" height="40" rx="4" fill="#10B981"/>
       <text x="1111" y="222" text-anchor="middle" fill="#666672" class="f-mono" font-size="9.5">N</text>
 
       <rect x="1128" y="108" width="8" height="96" rx="4" fill="#1A1A21"/>
