@@ -1,44 +1,24 @@
 <div align="center">
 
-<a href="https://md-jahirul-islam-redoy.vercel.app">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img width="100%" src="./assets/hero-dark.svg" alt="MD Jahirul Islam Redoy — Full-Stack Engineer" />
-  </picture>
-</a>
+<a href="https://md-jahirul-islam-redoy.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img width="100%" src="./assets/hero-dark.svg" alt="MD Jahirul Islam Redoy — Full-Stack Engineer" /></picture></a>
 
 <br />
 
 <p align="center"><a href="https://md-jahirul-islam-redoy.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-portfolio-light.svg" /><img width="13.8%" src="./assets/nav-portfolio-dark.svg" alt="Portfolio" /></picture></a>&#32;<a href="https://linkedin.com/in/ji-redoy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-linkedin-light.svg" /><img width="13.8%" src="./assets/nav-linkedin-dark.svg" alt="LinkedIn" /></picture></a>&#32;<a href="mailto:aridoy102536@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-email-light.svg" /><img width="13.8%" src="./assets/nav-email-dark.svg" alt="Email" /></picture></a>&#32;<a href="https://wa.me/8801535798573"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-whatsapp-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-whatsapp-light.svg" /><img width="13.8%" src="./assets/nav-whatsapp-dark.svg" alt="WhatsApp" /></picture></a>&#32;<a href="https://www.facebook.com/ji.redoy.25"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-facebook-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-facebook-light.svg" /><img width="13.8%" src="./assets/nav-facebook-dark.svg" alt="Facebook" /></picture></a>&#32;<a href="https://bechedaw.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-bechedaw-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-bechedaw-light.svg" /><img width="13.8%" src="./assets/nav-bechedaw-dark.svg" alt="BecheDaw" /></picture></a>&#32;<a href="https://fixlab.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-fixlab-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-fixlab-light.svg" /><img width="13.8%" src="./assets/nav-fixlab-dark.svg" alt="FixLab" /></picture></a></p>
 
-</div>
-
----
-
-### Live Telemetry
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-stats-light.svg" />
-    <img width="100%" src="./assets/bento-stats-dark.svg" alt="Live GitHub telemetry, languages and 12-month commit cadence" />
-  </picture>
-</div>
-
 <br />
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/milestones-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/milestones-light.svg" />
-    <img width="100%" src="./assets/milestones-dark.svg" alt="Engineering milestones" />
-  </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/overview-light.svg" />
+  <img width="100%" src="./assets/overview-dark.svg" alt="All-time contributions, language donut and 12-month cadence" />
+</picture>
+
 </div>
 
 ---
 
-### Flagship Shipped Products
+<sub>**02 / SELECTED WORK — FLAGSHIP SHIPPED PRODUCTS**</sub>
 
 <!-- PROJECTS:START -->
 <p align="center"><a href="https://bechedaw.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-bechedaw-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-bechedaw-light.svg" /><img width="49%" src="./assets/proj-bechedaw-dark.svg" alt="BecheDaw — Verified BD buy &amp; sell marketplace with Stripe &amp; AI help." /></picture></a>&#32;<a href="https://fixlab.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-fixlab-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-fixlab-light.svg" /><img width="49%" src="./assets/proj-fixlab-dark.svg" alt="FixLab — Role-based device repair booking &amp; service dashboard app." /></picture></a></p>
@@ -56,21 +36,19 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-bento-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-bento-light.svg" />
-    <img width="100%" src="./assets/stack-bento-dark.svg" alt="Core engineering stack — Frontend, Backend & Data, AI & Shipping" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-spec-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-spec-light.svg" />
+    <img width="100%" src="./assets/stack-spec-dark.svg" alt="Technical specification — Frontend, Backend, AI and Cloud" />
   </picture>
 </div>
 
----
-
-### Activity & Contribution Grid
+<br />
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg" />
-    <img width="100%" src="./assets/activity-dark.svg" alt="30-day shipping velocity curve" />
+    <img width="100%" src="./assets/activity-dark.svg" alt="30-day velocity pulse" />
   </picture>
 </div>
 
@@ -80,16 +58,16 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg" />
-    <img width="100%" src="./assets/contributions-dark.svg" alt="365-day contribution matrix with eating and growing amber snake" />
+    <img width="100%" src="./assets/contributions-dark.svg" alt="365-day contribution matrix with eating and growing champagne gold snake" />
   </picture>
 </div>
 
----
+<br />
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img width="100%" src="./assets/footer-dark.svg" alt="Closing quote and last sync timestamp" />
+    <img width="100%" src="./assets/footer-dark.svg" alt="Colophon and last auto-sync timestamp" />
   </picture>
 </div>

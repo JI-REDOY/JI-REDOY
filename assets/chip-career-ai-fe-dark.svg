@@ -4,8 +4,8 @@
       .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
     </style>
   </defs>
-  <rect x="0.6" y="0.6" width="139.8" height="28.8" rx="9" fill="#142027" stroke="#20313B" stroke-width="1.2"/>
-  <circle cx="14" cy="15" r="3.4" fill="#4FD1BE"/>
-  <text x="24" y="19" fill="#ECF4F1" class="f-mono" font-size="11" font-weight="600">Career AI <tspan fill="#5B7571">·</tspan> <tspan fill="#4FD1BE">FE</tspan></text>
-  <text x="130" y="19" text-anchor="end" fill="#5B7571" class="f-mono" font-size="10.5">↗</text>
+  <rect x="0.6" y="0.6" width="139.8" height="28.8" rx="9" fill="#141418" stroke="#25252C" stroke-width="1.2"/>
+  <circle cx="14" cy="15" r="3" fill="#10B981"/>
+  <text x="24" y="19" fill="#F4F4F6" class="f-mono" font-size="11" font-weight="600">Career AI <tspan fill="#666672">·</tspan> <tspan fill="#10B981">FE</tspan></text>
+  <text x="130" y="19" text-anchor="end" fill="#666672" class="f-mono" font-size="10.5">↗</text>
 </svg>

@@ -1,58 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="208" viewBox="0 0 1200 208" fill="none">
   <defs>
-    <linearGradient id="actArea-dark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4FD1BE" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#4FD1BE" stop-opacity="0.02"/>
+    <linearGradient id="actAreaV2-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.01"/>
     </linearGradient>
     <style>
-      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
       .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
     </style>
   </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="206.5" rx="18" fill="#0D0D10" stroke="#25252C" stroke-width="1.5"/>
+  <line x1="1" y1="52" x2="1199" y2="52" stroke="#1B1B21"/>
+  <text x="36" y="32" fill="#F4F4F6" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1.4">04 / 30-DAY VELOCITY PULSE</text>
+  <text x="1164" y="32" text-anchor="end" fill="#10B981" class="f-mono" font-size="10.8" font-weight="700">350 CONTRIBS  ·  26/30 ACTIVE DAYS</text>
+  <line x1="46" y1="74" x2="1154" y2="74" stroke="#17171C" stroke-dasharray="3 6"/>
+  <line x1="46" y1="121" x2="1154" y2="121" stroke="#17171C" stroke-dasharray="3 6"/>
+  <line x1="46" y1="168" x2="1154" y2="168" stroke="#25252C"/>
+  <path d="M 46.0 148.9 L 84.2 168.0 L 122.4 155.3 L 160.6 137.7 L 198.8 161.6 L 237.0 129.8 L 275.2 144.1 L 313.4 168.0 L 351.7 150.5 L 389.9 82.0 L 428.1 139.3 L 466.3 153.7 L 504.5 158.4 L 542.7 133.0 L 580.9 145.7 L 619.1 168.0 L 657.3 156.9 L 695.5 142.5 L 733.7 148.9 L 771.9 155.3 L 810.1 160.0 L 848.3 168.0 L 886.6 161.6 L 924.8 147.3 L 963.0 153.7 L 1001.2 150.5 L 1039.4 158.4 L 1077.6 139.3 L 1115.8 152.1 L 1154.0 144.1 L 1154.0 168 L 46.0 168 Z" fill="url(#actAreaV2-dark)"/>
+  <path d="M 46.0 148.9 L 84.2 168.0 L 122.4 155.3 L 160.6 137.7 L 198.8 161.6 L 237.0 129.8 L 275.2 144.1 L 313.4 168.0 L 351.7 150.5 L 389.9 82.0 L 428.1 139.3 L 466.3 153.7 L 504.5 158.4 L 542.7 133.0 L 580.9 145.7 L 619.1 168.0 L 657.3 156.9 L 695.5 142.5 L 733.7 148.9 L 771.9 155.3 L 810.1 160.0 L 848.3 168.0 L 886.6 161.6 L 924.8 147.3 L 963.0 153.7 L 1001.2 150.5 L 1039.4 158.4 L 1077.6 139.3 L 1115.8 152.1 L 1154.0 144.1" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46.0" cy="148.9" r="2.8" fill="#10B981"/>
 
-  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="22" fill="#0F171C" stroke="#20313B" stroke-width="1.5"/>
+<circle cx="122.4" cy="155.3" r="2.8" fill="#10B981"/>
+<circle cx="160.6" cy="137.7" r="2.8" fill="#10B981"/>
+<circle cx="198.8" cy="161.6" r="2.8" fill="#10B981"/>
+<circle cx="237.0" cy="129.8" r="2.8" fill="#10B981"/>
+<circle cx="275.2" cy="144.1" r="2.8" fill="#10B981"/>
 
-  <text x="36" y="42" fill="#ECF4F1" class="f-sans" font-size="15.5" font-weight="700">30-Day Shipping Velocity</text>
-  <text x="1164" y="42" text-anchor="end" fill="#4FD1BE" class="f-mono" font-size="12">242 CONTRIBUTIONS  ·  12/30 ACTIVE DAYS</text>
+<circle cx="351.7" cy="150.5" r="2.8" fill="#10B981"/>
+<circle cx="389.9" cy="82.0" r="4.8" fill="#E5C07B" stroke="#0D0D10" stroke-width="2"/>
+<circle cx="428.1" cy="139.3" r="2.8" fill="#10B981"/>
+<circle cx="466.3" cy="153.7" r="2.8" fill="#10B981"/>
+<circle cx="504.5" cy="158.4" r="2.8" fill="#10B981"/>
+<circle cx="542.7" cy="133.0" r="2.8" fill="#10B981"/>
+<circle cx="580.9" cy="145.7" r="2.8" fill="#10B981"/>
 
-  <line x1="52" y1="74" x2="1148" y2="74" stroke="#1B2A33" stroke-dasharray="4 6"/>
-  <line x1="52" y1="135" x2="1148" y2="135" stroke="#1B2A33" stroke-dasharray="4 6"/>
-  <line x1="52" y1="196" x2="1148" y2="196" stroke="#20313B"/>
+<circle cx="657.3" cy="156.9" r="2.8" fill="#10B981"/>
+<circle cx="695.5" cy="142.5" r="2.8" fill="#10B981"/>
+<circle cx="733.7" cy="148.9" r="2.8" fill="#10B981"/>
+<circle cx="771.9" cy="155.3" r="2.8" fill="#10B981"/>
+<circle cx="810.1" cy="160.0" r="2.8" fill="#10B981"/>
 
-  <path d="M 52.0 196.0 L 89.8 196.0 L 127.6 196.0 L 165.4 189.8 L 203.2 196.0 L 241.0 196.0 L 278.8 196.0 L 316.6 179.4 L 354.3 187.7 L 392.1 196.0 L 429.9 196.0 L 467.7 196.0 L 505.5 196.0 L 543.3 196.0 L 581.1 115.1 L 618.9 84.0 L 656.7 92.3 L 694.5 196.0 L 732.3 196.0 L 770.1 129.6 L 807.9 160.7 L 845.7 196.0 L 883.4 191.9 L 921.2 196.0 L 959.0 196.0 L 996.8 196.0 L 1034.6 196.0 L 1072.4 177.3 L 1110.2 169.0 L 1148.0 173.2 L 1148.0 196 L 52.0 196 Z" fill="url(#actArea-dark)"/>
-  <path d="M 52.0 196.0 L 89.8 196.0 L 127.6 196.0 L 165.4 189.8 L 203.2 196.0 L 241.0 196.0 L 278.8 196.0 L 316.6 179.4 L 354.3 187.7 L 392.1 196.0 L 429.9 196.0 L 467.7 196.0 L 505.5 196.0 L 543.3 196.0 L 581.1 115.1 L 618.9 84.0 L 656.7 92.3 L 694.5 196.0 L 732.3 196.0 L 770.1 129.6 L 807.9 160.7 L 845.7 196.0 L 883.4 191.9 L 921.2 196.0 L 959.0 196.0 L 996.8 196.0 L 1034.6 196.0 L 1072.4 177.3 L 1110.2 169.0 L 1148.0 173.2" fill="none" stroke="#4FD1BE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  
-
-
-<circle cx="165.4" cy="189.8" r="3.2" fill="#4FD1BE"/>
-
-
-
-<circle cx="316.6" cy="179.4" r="3.2" fill="#4FD1BE"/>
-<circle cx="354.3" cy="187.7" r="3.2" fill="#4FD1BE"/>
-
-
-
-
-
-<circle cx="581.1" cy="115.1" r="3.2" fill="#4FD1BE"/>
-<circle cx="618.9" cy="84.0" r="5" fill="#F59B4C" stroke="#0F171C" stroke-width="2"/>
-<circle cx="656.7" cy="92.3" r="3.2" fill="#4FD1BE"/>
-
-
-<circle cx="770.1" cy="129.6" r="3.2" fill="#4FD1BE"/>
-<circle cx="807.9" cy="160.7" r="3.2" fill="#4FD1BE"/>
-
-<circle cx="883.4" cy="191.9" r="3.2" fill="#4FD1BE"/>
-
-
-
-
-<circle cx="1072.4" cy="177.3" r="3.2" fill="#4FD1BE"/>
-<circle cx="1110.2" cy="169.0" r="3.2" fill="#4FD1BE"/>
-<circle cx="1148.0" cy="173.2" r="3.2" fill="#4FD1BE"/>
-
-  <text x="52" y="218" fill="#5B7571" class="f-mono" font-size="10.5">30 DAYS AGO</text>
-  <text x="600" y="218" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">DAILY COMMIT PULSE</text>
-  <text x="1148" y="218" text-anchor="end" fill="#5B7571" class="f-mono" font-size="10.5">TODAY</text>
+<circle cx="886.6" cy="161.6" r="2.8" fill="#10B981"/>
+<circle cx="924.8" cy="147.3" r="2.8" fill="#10B981"/>
+<circle cx="963.0" cy="153.7" r="2.8" fill="#10B981"/>
+<circle cx="1001.2" cy="150.5" r="2.8" fill="#10B981"/>
+<circle cx="1039.4" cy="158.4" r="2.8" fill="#10B981"/>
+<circle cx="1077.6" cy="139.3" r="2.8" fill="#10B981"/>
+<circle cx="1115.8" cy="152.1" r="2.8" fill="#10B981"/>
+<circle cx="1154.0" cy="144.1" r="2.8" fill="#10B981"/>
+  <text x="46" y="191" fill="#666672" class="f-mono" font-size="10">30 DAYS AGO</text>
+  <text x="600" y="191" text-anchor="middle" fill="#666672" class="f-mono" font-size="10">DAILY OUTPUT</text>
+  <text x="1154" y="191" text-anchor="end" fill="#666672" class="f-mono" font-size="10">TODAY</text>
 </svg>

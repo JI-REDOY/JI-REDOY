@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="226" viewBox="0 0 1200 226" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="224.5" rx="18" fill="#0D0D10" stroke="#25252C" stroke-width="1.5"/>
+  <line x1="1" y1="52" x2="1199" y2="52" stroke="#1B1B21"/>
+  <text x="36" y="32" fill="#F4F4F6" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1.4">03 / TECHNICAL SPECIFICATION</text>
+  <text x="1164" y="32" text-anchor="end" fill="#666672" class="f-mono" font-size="10.5">PRODUCTION STACK</text>
+  
+    
+    <text x="36" y="85" fill="#10B981" class="f-mono" font-size="11" font-weight="700">01</text>
+    <text x="66" y="85" fill="#9A9AA6" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1">FRONTEND</text>
+    <rect x="240" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="254" cy="81" r="3.6" fill="#E4E4E7"/>
+        <text x="265" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Next.js 16</text>
+      <rect x="374" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="388" cy="81" r="3.6" fill="#61DAFB"/>
+        <text x="399" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">React 19</text>
+      <rect x="508" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="522" cy="81" r="3.6" fill="#3178C6"/>
+        <text x="533" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">TypeScript</text>
+      <rect x="642" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="656" cy="81" r="3.6" fill="#38BDF8"/>
+        <text x="667" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Tailwind v4</text>
+      <rect x="776" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="790" cy="81" r="3.6" fill="#F0DB4F"/>
+        <text x="801" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">JavaScript</text>
+      <rect x="910" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="924" cy="81" r="3.6" fill="#E3623B"/>
+        <text x="935" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">HTML / CSS</text>
+      <rect x="1044" y="66" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="1058" cy="81" r="3.6" fill="#A78BFA"/>
+        <text x="1069" y="85" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Vite</text>
+
+    <line x1="36" y1="110" x2="1164" y2="110" stroke="#1B1B21"/>
+    <text x="36" y="143" fill="#E5C07B" class="f-mono" font-size="11" font-weight="700">02</text>
+    <text x="66" y="143" fill="#9A9AA6" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1">BACKEND</text>
+    <rect x="240" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="254" cy="139" r="3.6" fill="#68A063"/>
+        <text x="265" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Node.js</text>
+      <rect x="374" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="388" cy="139" r="3.6" fill="#A1A1AA"/>
+        <text x="399" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Express 5</text>
+      <rect x="508" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="522" cy="139" r="3.6" fill="#10B981"/>
+        <text x="533" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">MongoDB</text>
+      <rect x="642" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="656" cy="139" r="3.6" fill="#C85A4A"/>
+        <text x="667" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Mongoose</text>
+      <rect x="776" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="790" cy="139" r="3.6" fill="#E5C07B"/>
+        <text x="801" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">BetterAuth</text>
+      <rect x="910" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="924" cy="139" r="3.6" fill="#94A3B8"/>
+        <text x="935" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Socket.IO</text>
+      <rect x="1044" y="124" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="1058" cy="139" r="3.6" fill="#635BFF"/>
+        <text x="1069" y="143" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Stripe</text>
+
+    <line x1="36" y1="168" x2="1164" y2="168" stroke="#1B1B21"/>
+    <text x="36" y="201" fill="#10B981" class="f-mono" font-size="11" font-weight="700">03</text>
+    <text x="66" y="201" fill="#9A9AA6" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1">AI &amp; CLOUD</text>
+    <rect x="240" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="254" cy="197" r="3.6" fill="#10B981"/>
+        <text x="265" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Gemini AI</text>
+      <rect x="374" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="388" cy="197" r="3.6" fill="#E5C07B"/>
+        <text x="399" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Groq LLM</text>
+      <rect x="508" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="522" cy="197" r="3.6" fill="#38BDF8"/>
+        <text x="533" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">REST APIs</text>
+      <rect x="642" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="656" cy="197" r="3.6" fill="#10B981"/>
+        <text x="667" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Web Speech</text>
+      <rect x="776" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="790" cy="197" r="3.6" fill="#E5C07B"/>
+        <text x="801" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">PWA</text>
+      <rect x="910" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="924" cy="197" r="3.6" fill="#60A5FA"/>
+        <text x="935" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Cloudinary</text>
+      <rect x="1044" y="182" width="124" height="30" rx="8" fill="#141418" stroke="#25252C"/>
+        <circle cx="1058" cy="197" r="3.6" fill="#E4E4E7"/>
+        <text x="1069" y="201" fill="#F4F4F6" class="f-sans" font-size="11.5" font-weight="600">Vercel</text>
+</svg>

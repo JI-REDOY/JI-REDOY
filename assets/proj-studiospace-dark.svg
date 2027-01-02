@@ -1,17 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="588" height="148" viewBox="0 0 588 148" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="156" viewBox="0 0 588 156" fill="none">
   <defs>
     <style>
       .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
       .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="586.5" height="146.5" rx="18" fill="#0F171C" stroke="#20313B" stroke-width="1.5"/>
-  <rect x="0.75" y="26" width="4.5" height="96" rx="2.25" fill="#F59B4C"/>
-  <text x="28" y="46" fill="#ECF4F1" class="f-sans" font-size="21" font-weight="800" letter-spacing="-0.4">StudioSpace</text>
-  <rect x="430" y="26" width="134" height="25" rx="12.5" fill="#2D2118" stroke="#F59B4C" stroke-opacity="0.28"/>
-  <text x="497" y="42.5" text-anchor="middle" fill="#F59B4C" class="f-mono" font-size="10.2" font-weight="700">LIVE · BOOKING</text>
-  <text x="28" y="79" fill="#87A19D" class="f-sans" font-size="13.8">Hourly booking platform for creative photography &amp; audio studios.</text>
-  <line x1="28" y1="98" x2="564" y2="98" stroke="#18262E"/>
-  <text x="28" y="123" fill="#5B7571" class="f-mono" font-size="11.5">Next.js 16 · BetterAuth · MongoDB</text>
-  <text x="564" y="123" text-anchor="end" fill="#F59B4C" class="f-mono" font-size="11.5" font-weight="700">studioclient.vercel.app ↗</text>
+  <rect x="0.75" y="0.75" width="586.5" height="154.5" rx="16" fill="#0D0D10" stroke="#25252C" stroke-width="1.4"/>
+  <!-- Quiet top hairline accent -->
+  <rect x="26" y="0.75" width="68" height="3" rx="1.5" fill="#E5C07B"/>
+
+  <!-- Index + Tag -->
+  <text x="26" y="34" fill="#666672" class="f-mono" font-size="11.5" font-weight="700" letter-spacing="1.2">03 /</text>
+  <rect x="434" y="18" width="128" height="22" rx="11" fill="#231E14"/>
+  <text x="498" y="32.5" text-anchor="middle" fill="#E5C07B" class="f-mono" font-size="9.5" font-weight="700">LIVE · BOOKING</text>
+
+  <!-- Title + Desc -->
+  <text x="26" y="70" fill="#F4F4F6" class="f-sans" font-size="24" font-weight="800" letter-spacing="-0.6">StudioSpace</text>
+  <text x="26" y="96" fill="#9A9AA6" class="f-sans" font-size="13.5">Hourly booking platform for creative photography &amp; audio studios.</text>
+
+  <!-- Footer Hairline -->
+  <line x1="26" y1="114" x2="562" y2="114" stroke="#1B1B21"/>
+  <text x="26" y="137" fill="#666672" class="f-mono" font-size="11.2">Next.js 16 · BetterAuth · MongoDB</text>
+  <text x="562" y="137" text-anchor="end" fill="#E5C07B" class="f-mono" font-size="11.5" font-weight="700">studioclient.vercel.app ↗</text>
 </svg>
