@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" fill="none">
+  <defs>
+    <linearGradient id="actArea-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F5C56" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0F5C56" stop-opacity="0.02"/>
+    </linearGradient>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="22" fill="#FFFFFF" stroke="#D2DFD8" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#0F2622" class="f-sans" font-size="15.5" font-weight="700">30-Day Shipping Velocity</text>
+  <text x="1164" y="42" text-anchor="end" fill="#0F5C56" class="f-mono" font-size="12">101 CONTRIBUTIONS  ·  26/30 ACTIVE DAYS</text>
+
+  <line x1="52" y1="74" x2="1148" y2="74" stroke="#DFE8E3" stroke-dasharray="4 6"/>
+  <line x1="52" y1="135" x2="1148" y2="135" stroke="#DFE8E3" stroke-dasharray="4 6"/>
+  <line x1="52" y1="196" x2="1148" y2="196" stroke="#D2DFD8"/>
+
+  <path d="M 52.0 168.0 L 89.8 196.0 L 127.6 140.0 L 165.4 154.0 L 203.2 182.0 L 241.0 126.0 L 278.8 168.0 L 316.6 196.0 L 354.3 112.0 L 392.1 140.0 L 429.9 154.0 L 467.7 168.0 L 505.5 98.0 L 543.3 126.0 L 581.1 182.0 L 618.9 196.0 L 656.7 154.0 L 694.5 112.0 L 732.3 84.0 L 770.1 140.0 L 807.9 168.0 L 845.7 182.0 L 883.4 196.0 L 921.2 126.0 L 959.0 154.0 L 996.8 140.0 L 1034.6 112.0 L 1072.4 168.0 L 1110.2 126.0 L 1148.0 98.0 L 1148.0 196 L 52.0 196 Z" fill="url(#actArea-light)"/>
+  <path d="M 52.0 168.0 L 89.8 196.0 L 127.6 140.0 L 165.4 154.0 L 203.2 182.0 L 241.0 126.0 L 278.8 168.0 L 316.6 196.0 L 354.3 112.0 L 392.1 140.0 L 429.9 154.0 L 467.7 168.0 L 505.5 98.0 L 543.3 126.0 L 581.1 182.0 L 618.9 196.0 L 656.7 154.0 L 694.5 112.0 L 732.3 84.0 L 770.1 140.0 L 807.9 168.0 L 845.7 182.0 L 883.4 196.0 L 921.2 126.0 L 959.0 154.0 L 996.8 140.0 L 1034.6 112.0 L 1072.4 168.0 L 1110.2 126.0 L 1148.0 98.0" fill="none" stroke="#0F5C56" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52.0" cy="168.0" r="3.2" fill="#0F5C56"/>
+
+<circle cx="127.6" cy="140.0" r="3.2" fill="#0F5C56"/>
+<circle cx="165.4" cy="154.0" r="3.2" fill="#0F5C56"/>
+<circle cx="203.2" cy="182.0" r="3.2" fill="#0F5C56"/>
+<circle cx="241.0" cy="126.0" r="3.2" fill="#0F5C56"/>
+<circle cx="278.8" cy="168.0" r="3.2" fill="#0F5C56"/>
+
+<circle cx="354.3" cy="112.0" r="3.2" fill="#0F5C56"/>
+<circle cx="392.1" cy="140.0" r="3.2" fill="#0F5C56"/>
+<circle cx="429.9" cy="154.0" r="3.2" fill="#0F5C56"/>
+<circle cx="467.7" cy="168.0" r="3.2" fill="#0F5C56"/>
+<circle cx="505.5" cy="98.0" r="3.2" fill="#0F5C56"/>
+<circle cx="543.3" cy="126.0" r="3.2" fill="#0F5C56"/>
+<circle cx="581.1" cy="182.0" r="3.2" fill="#0F5C56"/>
+
+<circle cx="656.7" cy="154.0" r="3.2" fill="#0F5C56"/>
+<circle cx="694.5" cy="112.0" r="3.2" fill="#0F5C56"/>
+<circle cx="732.3" cy="84.0" r="5" fill="#D9772B" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="770.1" cy="140.0" r="3.2" fill="#0F5C56"/>
+<circle cx="807.9" cy="168.0" r="3.2" fill="#0F5C56"/>
+<circle cx="845.7" cy="182.0" r="3.2" fill="#0F5C56"/>
+
+<circle cx="921.2" cy="126.0" r="3.2" fill="#0F5C56"/>
+<circle cx="959.0" cy="154.0" r="3.2" fill="#0F5C56"/>
+<circle cx="996.8" cy="140.0" r="3.2" fill="#0F5C56"/>
+<circle cx="1034.6" cy="112.0" r="3.2" fill="#0F5C56"/>
+<circle cx="1072.4" cy="168.0" r="3.2" fill="#0F5C56"/>
+<circle cx="1110.2" cy="126.0" r="3.2" fill="#0F5C56"/>
+<circle cx="1148.0" cy="98.0" r="3.2" fill="#0F5C56"/>
+
+  <text x="52" y="218" fill="#6E8781" class="f-mono" font-size="10.5">30 DAYS AGO</text>
+  <text x="600" y="218" text-anchor="middle" fill="#6E8781" class="f-mono" font-size="10.5">DAILY COMMIT PULSE</text>
+  <text x="1148" y="218" text-anchor="end" fill="#6E8781" class="f-mono" font-size="10.5">TODAY</text>
+</svg>

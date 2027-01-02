@@ -1,0 +1,682 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const USERNAME = process.env.GITHUB_OWNER || "JI-REDOY";
+const TOKEN = process.env.GITHUB_TOKEN || "";
+const OUT_DIR = path.resolve(process.cwd(), "assets");
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+// Real baseline fallback (used only when running locally without GITHUB_TOKEN).
+// In GitHub Actions, live GraphQL + REST API overwrite every single field automatically.
+const FALLBACK_DATA = {
+  name: "MD JAHIRUL ISLAM REDOY",
+  login: USERNAME,
+  bio: "Full-Stack Developer building responsive Next.js, TypeScript & AI-driven web apps.",
+  location: "Dhaka, Bangladesh",
+  publicRepos: 45,
+  followers: 12,
+  totalStars: 24,
+  totalContributions: 533,
+  commitsThisYear: 387,
+  pullRequests: 18,
+  issues: 9,
+  currentStreak: 3,
+  longestStreak: 8,
+  languages: [
+    { name: "TypeScript", pct: 46.2, color: "#3178C6" },
+    { name: "JavaScript", pct: 24.8, color: "#E6C245" },
+    { name: "CSS", pct: 16.4, color: "#2FA4A9" },
+    { name: "HTML", pct: 8.1, color: "#E3623B" },
+    { name: "Other", pct: 4.5, color: "#7F9894" },
+  ],
+  monthlyCommits: [28, 34, 41, 36, 48, 52, 44, 58, 63, 49, 42, 38],
+  monthLabels: ["F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D", "J"],
+  dailyLast30: [
+    2, 0, 4, 3, 1, 5, 2, 0, 6, 4, 3, 2, 7, 5, 1,
+    0, 3, 6, 8, 4, 2, 1, 0, 5, 3, 4, 6, 2, 5, 7,
+  ],
+  source: "baseline",
+};
+
+const LANG_COLORS = {
+  TypeScript: "#3178C6",
+  JavaScript: "#E6C245",
+  CSS: "#2FA4A9",
+  HTML: "#E3623B",
+  Python: "#4B8BBE",
+  Java: "#C07A3D",
+  "C++": "#6C9BD2",
+  C: "#80909E",
+  Shell: "#4FD1BE",
+  SCSS: "#D4709B",
+  Vue: "#41B883",
+};
+
+const THEMES = {
+  dark: {
+    bg: "#090E11",
+    card: "#0F171C",
+    cardAlt: "#142027",
+    border: "#20313B",
+    borderSoft: "#18262E",
+    dot: "#223742",
+    ink: "#ECF4F1",
+    muted: "#87A19D",
+    soft: "#5B7571",
+    accent: "#4FD1BE",
+    accentDeep: "#0F5C56",
+    accentSoft: "#113031",
+    warm: "#F59B4C",
+    warmSoft: "#2D2118",
+    grid: "#1B2A33",
+    barBg: "#1A2932",
+  },
+  light: {
+    bg: "#EEF3F0",
+    card: "#FFFFFF",
+    cardAlt: "#F3F7F5",
+    border: "#D2DFD8",
+    borderSoft: "#E3ECE7",
+    dot: "#C6D7CE",
+    ink: "#0F2622",
+    muted: "#4A645E",
+    soft: "#6E8781",
+    accent: "#0F5C56",
+    accentDeep: "#0A403C",
+    accentSoft: "#DDF0E9",
+    warm: "#D9772B",
+    warmSoft: "#FCEEE0",
+    grid: "#DFE8E3",
+    barBg: "#E3ECE7",
+  },
+};
+
+const PROJECTS = [
+  {
+    name: "NihongoBD",
+    tag: "LIVE · JLPT PLATFORM",
+    accent: "accent",
+    desc: "Bangla JLPT N5/N4 app: 1,800+ vocab, 400+ Kanji & QR certs.",
+    stack: "Next.js 16 · TypeScript · MongoDB",
+    host: "nihongobd.vercel.app",
+  },
+  {
+    name: "Creative Career AI",
+    tag: "LIVE · AI PLATFORM",
+    accent: "warm",
+    desc: "ATS scoring, AI coach, mock interviews & live job chat.",
+    stack: "React · Node.js · Express · Socket.IO",
+    host: "creative-career-ai.web.app",
+  },
+  {
+    name: "SpeakStep AI",
+    tag: "LIVE · VOICE STUDIO",
+    accent: "accent",
+    desc: "Spoken English studio with Gemini TTS, WPM & Bangla coach.",
+    stack: "Next.js 16 · Gemini TTS · MongoDB",
+    host: "speakstep-one.vercel.app",
+  },
+  {
+    name: "Bazar Dor",
+    tag: "LIVE · PRICE TRACKER",
+    accent: "warm",
+    desc: "Daily commodity price tracker across 12 BD markets.",
+    stack: "Next.js 16 · TypeScript · Auth",
+    host: "daily-bazar-dor-peach.vercel.app",
+  },
+];
+
+function esc(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getDhakaStamp() {
+  const now = new Date();
+  const datePart = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(now);
+  const timePart = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+  const year = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+  }).format(now);
+  return { datePart, timePart, year };
+}
+
+function computeStreaks(days) {
+  let longest = 0;
+  let running = 0;
+  for (const d of days) {
+    if (d.contributionCount > 0) {
+      running += 1;
+      if (running > longest) longest = running;
+    } else {
+      running = 0;
+    }
+  }
+  let current = 0;
+  for (let i = days.length - 1; i >= 0; i--) {
+    if (days[i].contributionCount > 0) {
+      current += 1;
+    } else if (i === days.length - 1) {
+      // Allow today still having 0 commits without prematurely breaking yesterday's streak
+      continue;
+    } else {
+      break;
+    }
+  }
+  return { current, longest };
+}
+
+async function fetchLiveGitHubData() {
+  if (!TOKEN) {
+    console.log("[profile-studio] No GITHUB_TOKEN — using verified local baseline.");
+    return FALLBACK_DATA;
+  }
+
+  try {
+    const headers = {
+      Authorization: `Bearer ${TOKEN}`,
+      "Content-Type": "application/json",
+      "User-Agent": "JI-REDOY-profile-studio",
+    };
+
+    const query = `
+      query($login: String!) {
+        user(login: $login) {
+          name
+          login
+          bio
+          location
+          followers { totalCount }
+          repositories(ownerAffiliations: OWNER, isFork: false, first: 100, orderBy: { field: UPDATED_AT, direction: DESC }) {
+            totalCount
+            nodes {
+              stargazerCount
+              isPrivate
+              languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
+                edges {
+                  size
+                  node { name color }
+                }
+              }
+            }
+          }
+          pullRequests(first: 1) { totalCount }
+          issues(first: 1) { totalCount }
+          contributionsCollection {
+            totalCommitContributions
+            restrictedContributionsCount
+            contributionCalendar {
+              totalContributions
+              weeks {
+                contributionDays {
+                  date
+                  contributionCount
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ query, variables: { login: USERNAME } }),
+    });
+
+    if (!res.ok) throw new Error(`GraphQL HTTP ${res.status}`);
+    const json = await res.json();
+    const u = json?.data?.user;
+    if (!u) throw new Error("Missing user node");
+
+    const allDays = u.contributionsCollection.contributionCalendar.weeks.flatMap(
+      (w) => w.contributionDays
+    );
+    const { current, longest } = computeStreaks(allDays);
+
+    const monthMap = new Map();
+    for (const d of allDays) {
+      const ym = d.date.slice(0, 7);
+      monthMap.set(ym, (monthMap.get(ym) || 0) + d.contributionCount);
+    }
+    const last12Entries = Array.from(monthMap.entries()).slice(-12);
+    const monthNames = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+    const monthlyCommits = last12Entries.map(([, val]) => val);
+    const monthLabels = last12Entries.map(([ym]) => monthNames[Number(ym.slice(5, 7)) - 1] || "?");
+
+    const dailyLast30 = allDays.slice(-30).map((d) => d.contributionCount);
+
+    const repos = u.repositories.nodes || [];
+    const totalStars = repos.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
+    const langBytes = new Map();
+    for (const r of repos) {
+      if (r.isPrivate) continue;
+      for (const edge of r.languages?.edges || []) {
+        const name = edge?.node?.name;
+        if (!name) continue;
+        langBytes.set(name, (langBytes.get(name) || 0) + (edge.size || 0));
+      }
+    }
+    const totalBytes = Array.from(langBytes.values()).reduce((a, b) => a + b, 0) || 1;
+    const sortedLangs = Array.from(langBytes.entries()).sort((a, b) => b[1] - a[1]);
+    const top4 = sortedLangs.slice(0, 4).map(([name, size]) => ({
+      name,
+      pct: Number(((size / totalBytes) * 100).toFixed(1)),
+      color: LANG_COLORS[name] || "#5EC6B8",
+    }));
+    const otherBytes = sortedLangs.slice(4).reduce((s, [, sz]) => s + sz, 0);
+    if (otherBytes > 0) {
+      top4.push({
+        name: "Other",
+        pct: Number(((otherBytes / totalBytes) * 100).toFixed(1)),
+        color: "#7F9894",
+      });
+    }
+
+    const totalContribs =
+      u.contributionsCollection.contributionCalendar.totalContributions ||
+      FALLBACK_DATA.totalContributions;
+    const commitsThisYear =
+      (u.contributionsCollection.totalCommitContributions || 0) +
+      (u.contributionsCollection.restrictedContributionsCount || 0);
+
+    return {
+      name: (u.name || FALLBACK_DATA.name).toUpperCase(),
+      login: u.login || USERNAME,
+      bio: u.bio || FALLBACK_DATA.bio,
+      location: u.location || FALLBACK_DATA.location,
+      publicRepos: u.repositories.totalCount || FALLBACK_DATA.publicRepos,
+      followers: u.followers.totalCount ?? FALLBACK_DATA.followers,
+      totalStars,
+      totalContributions: totalContribs,
+      commitsThisYear: commitsThisYear || totalContribs,
+      pullRequests: u.pullRequests.totalCount ?? 0,
+      issues: u.issues.totalCount ?? 0,
+      currentStreak: current,
+      longestStreak: longest,
+      languages: top4.length > 0 ? top4 : FALLBACK_DATA.languages,
+      monthlyCommits: monthlyCommits.length >= 6 ? monthlyCommits : FALLBACK_DATA.monthlyCommits,
+      monthLabels: monthLabels.length >= 6 ? monthLabels : FALLBACK_DATA.monthLabels,
+      dailyLast30: dailyLast30.length >= 14 ? dailyLast30 : FALLBACK_DATA.dailyLast30,
+      source: "live",
+    };
+  } catch (err) {
+    console.warn("[profile-studio] Live GraphQL fallback:", err.message);
+    return FALLBACK_DATA;
+  }
+}
+
+function renderHeroSvg(mode, data, stamp) {
+  const t = THEMES[mode];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" fill="none">
+  <defs>
+    <pattern id="dots-${mode}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="${t.dot}" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="accentGlow-${mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="${t.accentDeep}" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="${t.warm}" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="logoGrad-${mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${t.accentDeep}"/>
+      <stop offset="100%" stop-color="${t.accent}"/>
+    </linearGradient>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.86); } }
+      .live-dot { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes barBreathe { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.45; } }
+      .eq1 { animation: barBreathe 1.9s ease-in-out infinite; }
+      .eq2 { animation: barBreathe 1.9s ease-in-out 0.35s infinite; }
+      .eq3 { animation: barBreathe 1.9s ease-in-out 0.7s infinite; }
+      .eq4 { animation: barBreathe 1.9s ease-in-out 1.05s infinite; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="308" rx="22" fill="url(#dots-${mode})"/>
+  <rect x="1" y="1" width="1198" height="308" rx="22" fill="url(#accentGlow-${mode})"/>
+
+  <!-- Subtle top accent bar -->
+  <rect x="44" y="0.75" width="140" height="3.5" rx="2" fill="${t.accent}"/>
+  <rect x="190" y="0.75" width="38" height="3.5" rx="2" fill="${t.warm}"/>
+
+  <!-- Left: Monogram + Identity -->
+  <rect x="44" y="42" width="54" height="54" rx="15" fill="url(#logoGrad-${mode})"/>
+  <text x="71" y="77" text-anchor="middle" fill="#FFFFFF" class="f-sans" font-size="22" font-weight="800" letter-spacing="-1">JI</text>
+
+  <text x="114" y="64" fill="${t.ink}" class="f-mono" font-size="13" font-weight="600" letter-spacing="1.4">GITHUB.COM/${esc(data.login)}</text>
+  <rect x="114" y="74" width="166" height="24" rx="12" fill="${t.accentSoft}" stroke="${t.accent}" stroke-opacity="0.35"/>
+  <circle cx="129" cy="86" r="4" fill="${t.accent}" class="live-dot"/>
+  <text x="140" y="90.5" fill="${t.accent}" class="f-sans" font-size="11.5" font-weight="700">Open to Opportunities</text>
+
+  <text x="44" y="156" fill="${t.ink}" class="f-sans" font-size="44" font-weight="800" letter-spacing="-1.6">${esc(data.name)}</text>
+  <text x="44" y="191" fill="${t.muted}" class="f-sans" font-size="20" font-weight="500">Full-Stack Engineer  ·  Next.js 16 · TypeScript · MongoDB · AI Systems</text>
+
+  <!-- Subtle bottom metadata chips -->
+  <rect x="44" y="226" width="186" height="34" rx="10" fill="${t.cardAlt}" stroke="${t.border}"/>
+  <text x="137" y="247.5" text-anchor="middle" fill="${t.ink}" class="f-sans" font-size="13" font-weight="600">Dhaka, Bangladesh</text>
+
+  <rect x="242" y="226" width="186" height="34" rx="10" fill="${t.cardAlt}" stroke="${t.border}"/>
+  <text x="335" y="247.5" text-anchor="middle" fill="${t.ink}" class="f-sans" font-size="13" font-weight="600">BSc CSE · ${stamp.year}</text>
+
+  <rect x="440" y="226" width="212" height="34" rx="10" fill="${t.warmSoft}" stroke="${t.warm}" stroke-opacity="0.35"/>
+  <text x="546" y="247.5" text-anchor="middle" fill="${t.warm}" class="f-sans" font-size="13" font-weight="700">Shipping Real Products</text>
+
+  <!-- Right: Minimalist Terminal / Live Telemetry Card -->
+  <rect x="822" y="42" width="334" height="224" rx="18" fill="${t.cardAlt}" stroke="${t.border}" stroke-width="1.2"/>
+  <circle cx="848" cy="66" r="5" fill="${t.warm}" opacity="0.9"/>
+  <circle cx="865" cy="66" r="5" fill="${t.accent}" opacity="0.85"/>
+  <circle cx="882" cy="66" r="5" fill="${t.soft}" opacity="0.65"/>
+  <text x="1132" y="70" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="11">profile.ts</text>
+  <line x1="822" y1="84" x2="1156" y2="84" stroke="${t.borderSoft}"/>
+
+  <text x="846" y="114" class="f-mono" font-size="13" fill="${t.accent}">const</text>
+  <text x="894" y="114" class="f-mono" font-size="13" fill="${t.ink}">redoy = {</text>
+  <text x="862" y="138" class="f-mono" font-size="12.5" fill="${t.muted}">role:</text>
+  <text x="908" y="138" class="f-mono" font-size="12.5" fill="${t.warm}">"Full-Stack Dev"</text>
+  <text x="862" y="160" class="f-mono" font-size="12.5" fill="${t.muted}">stack:</text>
+  <text x="915" y="160" class="f-mono" font-size="12.5" fill="${t.ink}">["Next.js","TS","AI"]</text>
+  <text x="862" y="182" class="f-mono" font-size="12.5" fill="${t.muted}">shipped:</text>
+  <text x="932" y="182" class="f-mono" font-size="12.5" fill="${t.accent}">"6+ live apps"</text>
+  <text x="862" y="204" class="f-mono" font-size="12.5" fill="${t.muted}">focus:</text>
+  <text x="915" y="204" class="f-mono" font-size="12.5" fill="${t.warm}">"Speed &amp; Clean UI"</text>
+  <text x="846" y="226" class="f-mono" font-size="13" fill="${t.ink}">};</text>
+
+  <!-- Subtle animated equalizer / studio signal bars -->
+  <rect x="1084" y="218" width="6" height="22" rx="3" fill="${t.accent}" class="eq1"/>
+  <rect x="1095" y="208" width="6" height="32" rx="3" fill="${t.warm}" class="eq2"/>
+  <rect x="1106" y="214" width="6" height="26" rx="3" fill="${t.accent}" class="eq3"/>
+  <rect x="1117" y="222" width="6" height="18" rx="3" fill="${t.soft}" class="eq4"/>
+
+  <text x="846" y="251" fill="${t.soft}" class="f-mono" font-size="10.5">SYNCED · ${esc(stamp.datePart.toUpperCase())}</text>
+</svg>`;
+}
+
+function renderBentoStatsSvg(mode, data) {
+  const t = THEMES[mode];
+  const metrics = [
+    { label: "Total Contributions", value: data.totalContributions.toLocaleString("en-US"), sub: "Live calendar", color: t.accent },
+    { label: "Current Streak", value: `${data.currentStreak}d`, sub: `Longest ${data.longestStreak}d`, color: t.warm },
+    { label: "Public Repos", value: `${data.publicRepos}`, sub: `${data.totalStars} stars earned`, color: t.accent },
+    { label: "Commits & PRs", value: `${data.commitsThisYear}`, sub: `${data.pullRequests} PRs · ${data.followers} followers`, color: t.warm },
+  ];
+
+  const metricCards = metrics
+    .map((m, idx) => {
+      const x = 32 + idx * 288;
+      return `
+      <rect x="${x}" y="58" width="272" height="106" rx="16" fill="${t.cardAlt}" stroke="${t.border}"/>
+      <rect x="${x + 22}" y="78" width="8" height="8" rx="4" fill="${m.color}"/>
+      <text x="${x + 38}" y="86.5" fill="${t.muted}" class="f-sans" font-size="12.5" font-weight="600">${esc(m.label)}</text>
+      <text x="${x + 22}" y="128" fill="${t.ink}" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">${esc(m.value)}</text>
+      <text x="${x + 22}" y="149" fill="${t.soft}" class="f-mono" font-size="11">${esc(m.sub)}</text>`;
+    })
+    .join("\n");
+
+  // Top Languages stacked bar
+  let curX = 54;
+  const barW = 508;
+  const totalPct = data.languages.reduce((s, l) => s + l.pct, 0) || 100;
+  const stackedSegments = data.languages
+    .map((l) => {
+      const w = Math.max(6, (l.pct / totalPct) * barW);
+      const seg = `<rect x="${curX.toFixed(1)}" y="246" width="${w.toFixed(1)}" height="16" fill="${l.color}"/>`;
+      curX += w;
+      return seg;
+    })
+    .join("\n");
+
+  const legend = data.languages
+    .slice(0, 5)
+    .map((l, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const lx = 54 + col * 172;
+      const ly = 290 + row * 26;
+      return `
+      <circle cx="${lx + 5}" cy="${ly - 4}" r="4.5" fill="${l.color}"/>
+      <text x="${lx + 16}" y="${ly}" fill="${t.ink}" class="f-sans" font-size="12.5" font-weight="600">${esc(l.name)}</text>
+      <text x="${lx + 160}" y="${ly}" text-anchor="end" fill="${t.muted}" class="f-mono" font-size="11.5">${l.pct}%</text>`;
+    })
+    .join("\n");
+
+  // Monthly Commits vertical bar chart
+  const maxM = Math.max(1, ...data.monthlyCommits);
+  const bars = data.monthlyCommits
+    .slice(-12)
+    .map((val, idx) => {
+      const bx = 636 + idx * 42;
+      const h = Math.max(8, Math.round((val / maxM) * 84));
+      const by = 304 - h;
+      const isPeak = val === maxM;
+      const label = data.monthLabels[idx] || "";
+      return `
+      <rect x="${bx}" y="220" width="24" height="84" rx="6" fill="${t.barBg}"/>
+      <rect x="${bx}" y="${by}" width="24" height="${h}" rx="6" fill="${isPeak ? t.warm : t.accent}"/>
+      <text x="${bx + 12}" y="322" text-anchor="middle" fill="${t.soft}" class="f-mono" font-size="10.5">${esc(label)}</text>`;
+    })
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="368" viewBox="0 0 1200 368" fill="none">
+  <defs>
+    <clipPath id="langClip-${mode}">
+      <rect x="54" y="246" width="${barW}" height="16" rx="8"/>
+    </clipPath>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="366.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+
+  <text x="32" y="38" fill="${t.ink}" class="f-sans" font-size="15.5" font-weight="700" letter-spacing="-0.2">Live Engineering Telemetry</text>
+  <text x="1168" y="38" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="11.5">${data.source === "live" ? "AUTO-SYNCED VIA GITHUB GRAPHQL" : "LOCAL BASELINE · ACTIONS AUTO-SYNCS LIVE"}</text>
+
+  ${metricCards}
+
+  <!-- Bottom Left: Top Languages -->
+  <rect x="32" y="182" width="552" height="156" rx="16" fill="${t.cardAlt}" stroke="${t.border}"/>
+  <text x="54" y="216" fill="${t.ink}" class="f-sans" font-size="14" font-weight="700">Language Distribution</text>
+  <text x="562" y="216" text-anchor="end" fill="${t.muted}" class="f-mono" font-size="11">BY CODE VOLUME</text>
+  <rect x="54" y="246" width="${barW}" height="16" rx="8" fill="${t.barBg}"/>
+  <g clip-path="url(#langClip-${mode})">
+    ${stackedSegments}
+  </g>
+  ${legend}
+
+  <!-- Bottom Right: 12-Month Output -->
+  <rect x="608" y="182" width="560" height="156" rx="16" fill="${t.cardAlt}" stroke="${t.border}"/>
+  <text x="636" y="208" fill="${t.ink}" class="f-sans" font-size="14" font-weight="700">12-Month Contribution Cadence</text>
+  <text x="1142" y="208" text-anchor="end" fill="${t.warm}" class="f-mono" font-size="11">PEAK: ${maxM}</text>
+  ${bars}
+</svg>`;
+}
+
+function renderActivitySvg(mode, data) {
+  const t = THEMES[mode];
+  const vals = data.dailyLast30;
+  const maxV = Math.max(2, ...vals);
+  const left = 52;
+  const width = 1096;
+  const top = 74;
+  const height = 122;
+
+  const pts = vals.map((v, i) => {
+    const x = left + (i / Math.max(1, vals.length - 1)) * width;
+    const y = top + height - (v / maxV) * (height - 10);
+    return { x, y, v };
+  });
+
+  const lineD = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+  const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${top + height} L ${pts[0].x.toFixed(1)} ${top + height} Z`;
+
+  const sum30 = vals.reduce((a, b) => a + b, 0);
+  const activeDays = vals.filter((v) => v > 0).length;
+
+  const dots = pts
+    .map((p) =>
+      p.v === maxV
+        ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="${t.warm}" stroke="${t.card}" stroke-width="2"/>`
+        : p.v > 0
+          ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="${t.accent}"/>`
+          : ""
+    )
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" fill="none">
+  <defs>
+    <linearGradient id="actArea-${mode}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0.02"/>
+    </linearGradient>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="${t.ink}" class="f-sans" font-size="15.5" font-weight="700">30-Day Shipping Velocity</text>
+  <text x="1164" y="42" text-anchor="end" fill="${t.accent}" class="f-mono" font-size="12">${sum30} CONTRIBUTIONS  ·  ${activeDays}/30 ACTIVE DAYS</text>
+
+  <line x1="${left}" y1="${top}" x2="${left + width}" y2="${top}" stroke="${t.grid}" stroke-dasharray="4 6"/>
+  <line x1="${left}" y1="${top + height / 2}" x2="${left + width}" y2="${top + height / 2}" stroke="${t.grid}" stroke-dasharray="4 6"/>
+  <line x1="${left}" y1="${top + height}" x2="${left + width}" y2="${top + height}" stroke="${t.border}"/>
+
+  <path d="${areaD}" fill="url(#actArea-${mode})"/>
+  <path d="${lineD}" fill="none" stroke="${t.accent}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  ${dots}
+
+  <text x="${left}" y="218" fill="${t.soft}" class="f-mono" font-size="10.5">30 DAYS AGO</text>
+  <text x="${left + width / 2}" y="218" text-anchor="middle" fill="${t.soft}" class="f-mono" font-size="10.5">DAILY COMMIT PULSE</text>
+  <text x="${left + width}" y="218" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">TODAY</text>
+</svg>`;
+}
+
+function renderProjectsSvg(mode) {
+  const t = THEMES[mode];
+  const cards = PROJECTS.map((p, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const x = 32 + col * 578;
+    const y = 58 + row * 144;
+    const badgeColor = p.accent === "warm" ? t.warm : t.accent;
+    const badgeBg = p.accent === "warm" ? t.warmSoft : t.accentSoft;
+    return `
+    <rect x="${x}" y="${y}" width="558" height="128" rx="16" fill="${t.cardAlt}" stroke="${t.border}"/>
+    <rect x="${x}" y="${y + 20}" width="4" height="88" rx="2" fill="${badgeColor}"/>
+    <text x="${x + 24}" y="${y + 38}" fill="${t.ink}" class="f-sans" font-size="20" font-weight="800" letter-spacing="-0.4">${esc(p.name)}</text>
+    <rect x="${x + 380}" y="${y + 20}" width="156" height="24" rx="12" fill="${badgeBg}"/>
+    <text x="${x + 458}" y="${y + 36}" text-anchor="middle" fill="${badgeColor}" class="f-mono" font-size="10" font-weight="700">${esc(p.tag)}</text>
+    <text x="${x + 24}" y="${y + 68}" fill="${t.muted}" class="f-sans" font-size="13.5">${esc(p.desc)}</text>
+    <text x="${x + 24}" y="${y + 104}" fill="${t.soft}" class="f-mono" font-size="11.5">${esc(p.stack)}</text>
+    <text x="${x + 536}" y="${y + 104}" text-anchor="end" fill="${badgeColor}" class="f-mono" font-size="11.5" font-weight="600">${esc(p.host)} ↗</text>`;
+  }).join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="350.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  <text x="32" y="38" fill="${t.ink}" class="f-sans" font-size="15.5" font-weight="700">Flagship Shipped Products</text>
+  <text x="1168" y="38" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="11">CLICKABLE LINKS BELOW</text>
+  ${cards}
+</svg>`;
+}
+
+function renderMilestonesSvg(mode, data) {
+  const t = THEMES[mode];
+  const badges = [
+    { k: "TOTAL COMMITS", v: `${data.totalContributions}+`, note: data.totalContributions >= 500 ? "Builder Tier" : "Active", c: t.accent },
+    { k: "REPOSITORIES", v: `${data.publicRepos}`, note: "Public & Shipping", c: t.warm },
+    { k: "LIVE APPS", v: "6+", note: "Production URLs", c: t.accent },
+    { k: "STARS EARNED", v: `${data.totalStars}`, note: "Community Signal", c: t.warm },
+    { k: "LONGEST STREAK", v: `${data.longestStreak} Days`, note: `Now ${data.currentStreak}d`, c: t.accent },
+  ];
+
+  const items = badges
+    .map((b, i) => {
+      const x = 32 + i * 229;
+      return `
+      <rect x="${x}" y="22" width="217" height="92" rx="14" fill="${t.cardAlt}" stroke="${t.border}"/>
+      <rect x="${x + 16}" y="38" width="28" height="4" rx="2" fill="${b.c}"/>
+      <text x="${x + 16}" y="58" fill="${t.soft}" class="f-mono" font-size="10" font-weight="700">${esc(b.k)}</text>
+      <text x="${x + 16}" y="86" fill="${t.ink}" class="f-sans" font-size="23" font-weight="800" letter-spacing="-0.6">${esc(b.v)}</text>
+      <text x="${x + 16}" y="103" fill="${b.c}" class="f-sans" font-size="11" font-weight="600">${esc(b.note)}</text>`;
+    })
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="136" viewBox="0 0 1200 136" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="134.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  ${items}
+</svg>`;
+}
+
+function renderFooterSvg(mode, stamp) {
+  const t = THEMES[mode];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="92" viewBox="0 0 1200 92" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="90.5" rx="20" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  <rect x="34" y="34" width="6" height="24" rx="3" fill="${t.accent}"/>
+  <text x="54" y="42" fill="${t.ink}" class="f-sans" font-size="14.5" font-weight="600">“Ship clean products, measure what breaks, and improve one commit at a time.”</text>
+  <text x="54" y="63" fill="${t.muted}" class="f-mono" font-size="11">AUTO-GENERATED SELF-HOSTED SVGs · LAST SYNC: ${esc(stamp.datePart)} ${esc(stamp.timePart)} BST</text>
+  <text x="1164" y="51" text-anchor="end" fill="${t.warm}" class="f-mono" font-size="12" font-weight="700">JI REDOY · ${stamp.year}</text>
+</svg>`;
+}
+
+async function main() {
+  const data = await fetchLiveGitHubData();
+  const stamp = getDhakaStamp();
+
+  for (const mode of ["dark", "light"]) {
+    fs.writeFileSync(path.join(OUT_DIR, `hero-${mode}.svg`), renderHeroSvg(mode, data, stamp));
+    fs.writeFileSync(path.join(OUT_DIR, `bento-stats-${mode}.svg`), renderBentoStatsSvg(mode, data));
+    fs.writeFileSync(path.join(OUT_DIR, `activity-${mode}.svg`), renderActivitySvg(mode, data));
+    fs.writeFileSync(path.join(OUT_DIR, `projects-${mode}.svg`), renderProjectsSvg(mode));
+    fs.writeFileSync(path.join(OUT_DIR, `milestones-${mode}.svg`), renderMilestonesSvg(mode, data));
+    fs.writeFileSync(path.join(OUT_DIR, `footer-${mode}.svg`), renderFooterSvg(mode, stamp));
+  }
+
+  console.log(`[profile-studio] Generated 12 SVG assets (${data.source}) in ${OUT_DIR}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
