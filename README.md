@@ -10,29 +10,7 @@
 
 <br />
 
-<p>
-  <a href="https://md-jahirul-islam-redoy.vercel.app">
-    <img src="https://img.shields.io/badge/Portfolio-0F5C56?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="https://linkedin.com/in/ji-redoy">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="mailto:aridoy102536@gmail.com">
-    <img src="https://img.shields.io/badge/Email-142027?style=flat-square&logo=gmail&logoColor=F59B4C" alt="Email" />
-  </a>
-  <a href="https://wa.me/8801535798573">
-    <img src="https://img.shields.io/badge/WhatsApp-128C7E?style=flat-square&logo=whatsapp&logoColor=white" alt="WhatsApp" />
-  </a>
-  <a href="https://www.facebook.com/ji.redoy.25">
-    <img src="https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" />
-  </a>
-  <a href="https://nihongobd.vercel.app">
-    <img src="https://img.shields.io/badge/NihongoBD-0F5C56?style=flat-square&logo=nextdotjs&logoColor=white" alt="NihongoBD" />
-  </a>
-  <a href="https://speakstep-one.vercel.app">
-    <img src="https://img.shields.io/badge/SpeakStep_AI-D9772B?style=flat-square&logo=googlegemini&logoColor=white" alt="SpeakStep AI" />
-  </a>
-</p>
+<p align="center"><a href="https://md-jahirul-islam-redoy.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-portfolio-light.svg" /><img width="13.8%" src="./assets/nav-portfolio-dark.svg" alt="Portfolio" /></picture></a>&#32;<a href="https://linkedin.com/in/ji-redoy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-linkedin-light.svg" /><img width="13.8%" src="./assets/nav-linkedin-dark.svg" alt="LinkedIn" /></picture></a>&#32;<a href="mailto:aridoy102536@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-email-light.svg" /><img width="13.8%" src="./assets/nav-email-dark.svg" alt="Email" /></picture></a>&#32;<a href="https://wa.me/8801535798573"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-whatsapp-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-whatsapp-light.svg" /><img width="13.8%" src="./assets/nav-whatsapp-dark.svg" alt="WhatsApp" /></picture></a>&#32;<a href="https://www.facebook.com/ji.redoy.25"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-facebook-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-facebook-light.svg" /><img width="13.8%" src="./assets/nav-facebook-dark.svg" alt="Facebook" /></picture></a>&#32;<a href="https://bechedaw.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-bechedaw-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-bechedaw-light.svg" /><img width="13.8%" src="./assets/nav-bechedaw-dark.svg" alt="BecheDaw" /></picture></a>&#32;<a href="https://fixlab.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-fixlab-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/nav-fixlab-light.svg" /><img width="13.8%" src="./assets/nav-fixlab-dark.svg" alt="FixLab" /></picture></a></p>
 
 </div>
 

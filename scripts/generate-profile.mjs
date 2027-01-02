@@ -101,6 +101,16 @@ const THEMES = {
 const PROJECTS_START = "<!-- PROJECTS:START -->";
 const PROJECTS_END = "<!-- PROJECTS:END -->";
 
+const NAV_LINKS = [
+  { slug: "portfolio", label: "Portfolio", url: "https://md-jahirul-islam-redoy.vercel.app", accent: "accent", featured: true, icon: "globe" },
+  { slug: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/ji-redoy", accent: "blue", icon: "in" },
+  { slug: "email", label: "Email", url: "mailto:aridoy102536@gmail.com", accent: "warm", icon: "mail" },
+  { slug: "whatsapp", label: "WhatsApp", url: "https://wa.me/8801535798573", accent: "accent", icon: "chat" },
+  { slug: "facebook", label: "Facebook", url: "https://www.facebook.com/ji.redoy.25", accent: "blue", icon: "fb" },
+  { slug: "bechedaw", label: "BecheDaw", url: "https://bechedaw.com", accent: "warm", featured: true, icon: "bag" },
+  { slug: "fixlab", label: "FixLab", url: "https://fixlab.vercel.app", accent: "accent", featured: true, icon: "wrench" },
+];
+
 const MORE_BUILDS = [
   { slug: "speakstep", name: "SpeakStep AI", tag: "VOICE", url: "https://speakstep-one.vercel.app", accent: "accent" },
   { slug: "bazardor", name: "Bazar Dor", tag: "TRACKER", url: "https://daily-bazar-dor-peach.vercel.app", accent: "warm" },
@@ -1069,6 +1079,55 @@ function renderContributionsCardSvg(mode, data) {
 </svg>`;
 }
 
+function renderNavIcon(icon, color) {
+  switch (icon) {
+    case "globe":
+      return `<circle cx="20" cy="20" r="6.5" stroke="${color}" stroke-width="1.5" fill="none"/><ellipse cx="20" cy="20" rx="3" ry="6.5" stroke="${color}" stroke-width="1.2" fill="none"/><line x1="13.5" y1="20" x2="26.5" y2="20" stroke="${color}" stroke-width="1.2"/>`;
+    case "in":
+      return `<rect x="13.5" y="13.5" width="13" height="13" rx="3" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="1.3"/><text x="20" y="23.6" text-anchor="middle" fill="${color}" font-family="-apple-system,Segoe UI,sans-serif" font-size="9.5" font-weight="800">in</text>`;
+    case "mail":
+      return `<rect x="13.5" y="15" width="13" height="10" rx="2.2" stroke="${color}" stroke-width="1.4" fill="none"/><path d="M14.2 16 L20 20.5 L25.8 16" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+    case "chat":
+      return `<path d="M20 13.8 C16.3 13.8 13.5 16.4 13.5 19.6 C13.5 21 14 22.3 14.9 23.3 L14.1 26.2 L17.3 25.2 C18.1 25.4 19 25.5 20 25.5 C23.7 25.5 26.5 22.9 26.5 19.6 C26.5 16.4 23.7 13.8 20 13.8 Z" stroke="${color}" stroke-width="1.4" fill="none"/>`;
+    case "fb":
+      return `<circle cx="20" cy="20" r="6.5" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="1.3"/><text x="20.4" y="24" text-anchor="middle" fill="${color}" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" font-weight="800">f</text>`;
+    case "bag":
+      return `<rect x="14.2" y="17.2" width="11.6" height="9" rx="2.2" stroke="${color}" stroke-width="1.4" fill="none"/><path d="M17.2 17.2 V15.8 C17.2 14.3 18.4 13.3 20 13.3 C21.6 13.3 22.8 14.3 22.8 15.8 V17.2" stroke="${color}" stroke-width="1.4" fill="none"/>`;
+    default:
+      return `<circle cx="20" cy="20" r="6" stroke="${color}" stroke-width="1.4" fill="none"/><circle cx="20" cy="20" r="2.2" fill="${color}"/>`;
+  }
+}
+
+function renderNavPillSvg(mode, item) {
+  const t = THEMES[mode];
+  const color =
+    item.accent === "warm"
+      ? t.warm
+      : item.accent === "blue"
+        ? mode === "dark" ? "#6CA8F1" : "#2563EB"
+        : t.accent;
+  const fillBg = item.featured
+    ? item.accent === "warm"
+      ? t.warmSoft
+      : t.accentSoft
+    : t.card;
+  const borderColor = item.featured ? color : t.border;
+  const borderOpacity = item.featured ? "0.42" : "1";
+  const w = 158;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="40" viewBox="0 0 ${w} 40" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.7" y="0.7" width="${w - 1.4}" height="38.6" rx="12" fill="${fillBg}" stroke="${borderColor}" stroke-opacity="${borderOpacity}" stroke-width="1.3"/>
+  ${renderNavIcon(item.icon, color)}
+  <text x="34" y="24.5" fill="${t.ink}" class="f-sans" font-size="13.5" font-weight="700" letter-spacing="-0.15">${esc(item.label)}</text>
+  <text x="${w - 13}" y="24" text-anchor="end" fill="${color}" class="f-mono" font-size="11.5" font-weight="700">↗</text>
+</svg>`;
+}
+
 function renderRepoChipSvg(mode, link) {
   const t = THEMES[mode];
   const isWarm = (link.color || "").toUpperCase().includes("F59B4C");
@@ -1200,6 +1259,12 @@ async function main() {
   }
 
   for (const mode of ["dark", "light"]) {
+    for (const n of NAV_LINKS) {
+      fs.writeFileSync(
+        path.join(OUT_DIR, `nav-${n.slug}-${mode}.svg`),
+        renderNavPillSvg(mode, n)
+      );
+    }
     for (const p of projects) {
       fs.writeFileSync(
         path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
