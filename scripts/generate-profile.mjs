@@ -717,12 +717,84 @@ function buildFallbackCalendarWeeks() {
   return weeks;
 }
 
+function buildEatingSnakeTour(weeks, cols) {
+  // Collect all active contribution cells strictly inside [0..cols-1] x [0..6]
+  const activeMap = new Map();
+  for (let w = 0; w < cols; w++) {
+    const days = weeks[w]?.contributionDays || [];
+    for (let d = 0; d < days.length && d < 7; d++) {
+      if ((days[d].contributionCount || 0) > 0) {
+        activeMap.set(`${w},${d}`, { w, d });
+      }
+    }
+  }
+
+  const totalActive = activeMap.size;
+  if (totalActive === 0) {
+    const patrol = [];
+    for (let w = 0; w < cols; w++) patrol.push({ w, d: 3 });
+    return { steps: patrol, eatStepByKey: new Map(), eatenAtStep: patrol.map(() => 0), totalActive: 0 };
+  }
+
+  // Start at leftmost active cell
+  const sorted = Array.from(activeMap.values()).sort((a, b) => a.w - b.w || a.d - b.d);
+  let cur = { w: sorted[0].w, d: sorted[0].d };
+  const remaining = new Map(activeMap);
+  const steps = [{ w: cur.w, d: cur.d }];
+  const eatStepByKey = new Map();
+  const eatenAtStep = [];
+
+  const markEat = (w, d, stepIdx) => {
+    const key = `${w},${d}`;
+    if (remaining.has(key)) {
+      remaining.delete(key);
+      eatStepByKey.set(key, stepIdx);
+    }
+  };
+
+  markEat(cur.w, cur.d, 0);
+  eatenAtStep.push(eatStepByKey.size);
+
+  while (remaining.size > 0) {
+    // Pick nearest remaining active cell by Manhattan distance inside grid
+    let best = null;
+    let bestDist = Infinity;
+    for (const cell of remaining.values()) {
+      const dist = Math.abs(cell.w - cur.w) + Math.abs(cell.d - cur.d);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = cell;
+      }
+    }
+    if (!best) break;
+
+    // Walk 1 orthogonal grid cell at a time (strictly clamped inside [0..cols-1] x [0..6])
+    while (cur.w !== best.w) {
+      cur = { w: cur.w + (best.w > cur.w ? 1 : -1), d: cur.d };
+      const idx = steps.length;
+      steps.push(cur);
+      markEat(cur.w, cur.d, idx);
+      eatenAtStep.push(eatStepByKey.size);
+    }
+    while (cur.d !== best.d) {
+      cur = { w: cur.w, d: cur.d + (best.d > cur.d ? 1 : -1) };
+      const idx = steps.length;
+      steps.push(cur);
+      markEat(cur.w, cur.d, idx);
+      eatenAtStep.push(eatStepByKey.size);
+    }
+  }
+
+  return { steps, eatStepByKey, eatenAtStep, totalActive };
+}
+
 function renderContributionsCardSvg(mode, data) {
   const t = THEMES[mode];
   const levels =
     mode === "dark"
       ? ["#16232B", "#114140", "#1B7068", "#2BA69A", "#4FD1BE"]
       : ["#E3ECE7", "#B6DDD2", "#64B5A5", "#1F877C", "#0F5C56"];
+  const flashColor = mode === "dark" ? "#FFE4BA" : "#F59B4C";
 
   const weeks =
     Array.isArray(data.calendarWeeks) && data.calendarWeeks.length >= 40
@@ -753,7 +825,18 @@ function renderContributionsCardSvg(mode, data) {
     return 4;
   };
 
-  // Cells strictly inside [0..cols-1] x [0..6]
+  // Compute true eating tour strictly inside the grid
+  const tour = buildEatingSnakeTour(weeks, cols);
+  const numSteps = Math.max(1, tour.steps.length - 1);
+  // Active eating occupies 0.00 -> 0.88 of loop; 0.88 -> 0.96 celebrates cleared grid; 0.96 -> 1.00 resets
+  const PLAY_END = 0.88;
+  const RESET_AT = 0.965;
+  const DUR = Math.max(14, Math.min(28, Math.round(tour.steps.length * 0.145)));
+
+  const fmtT = (val) => Math.max(0, Math.min(1, val)).toFixed(4);
+  const stepTime = (idx) => fmtT((idx / numSteps) * PLAY_END);
+
+  // Cells strictly inside [0..cols-1] x [0..6] with REAL eat + flash + regrow animations!
   const rects = [];
   for (let w = 0; w < cols; w++) {
     const days = weeks[w].contributionDays || [];
@@ -762,9 +845,23 @@ function renderContributionsCardSvg(mode, data) {
       const lvl = getLevel(cnt);
       const x = gx + w * step;
       const y = gy + d * step;
-      rects.push(
-        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="4" fill="${levels[lvl]}" />`
-      );
+      const eatIdx = tour.eatStepByKey.get(`${w},${d}`);
+
+      if (lvl === 0 || eatIdx === undefined) {
+        rects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="4" fill="${levels[lvl]}" />`);
+      } else {
+        const tEat = Math.max(0.001, (eatIdx / numSteps) * PLAY_END);
+        const tPre = Math.max(0.0005, tEat - 0.0005);
+        const tFlash = Math.min(PLAY_END + 0.015, tEat + 0.012);
+        const tEmpty = Math.min(RESET_AT - 0.005, tFlash + 0.016);
+        const vals = `${levels[lvl]};${levels[lvl]};${flashColor};${levels[0]};${levels[0]};${levels[lvl]}`;
+        const keys = `0;${fmtT(tPre)};${fmtT(tEat)};${fmtT(tEmpty)};${fmtT(RESET_AT)};1`;
+        rects.push(
+          `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="4" fill="${levels[lvl]}">` +
+            `<animate attributeName="fill" calcMode="discrete" values="${vals}" keyTimes="${keys}" dur="${DUR}s" repeatCount="indefinite" />` +
+            `</rect>`
+        );
+      }
     }
   }
 
@@ -789,44 +886,70 @@ function renderContributionsCardSvg(mode, data) {
     }
   }
 
-  // Strictly-inside-the-grid serpentine snake path (forward row 0->6, return row 6->0 for seamless loop!)
-  const pathPoints = [];
-  const xStart = gx + cell / 2;
-  const xEnd = gx + (cols - 1) * step + cell / 2;
-  for (let r = 0; r < 7; r++) {
-    const y = gy + r * step + cell / 2;
-    if (r % 2 === 0) {
-      pathPoints.push(`${r === 0 ? "M" : "L"} ${xStart} ${y}`);
-      pathPoints.push(`L ${xEnd} ${y}`);
-    } else {
-      pathPoints.push(`L ${xEnd} ${y}`);
-      pathPoints.push(`L ${xStart} ${y}`);
-    }
-  }
-  // Glide strictly along inner bottom-left border back to row 0 col 0 (zero jumping outside grid!)
-  pathPoints.push(`L ${xStart} ${gy + 6 * step + cell / 2}`);
-  pathPoints.push(`L ${xStart} ${gy + cell / 2}`);
-  const snakePath = pathPoints.join(" ");
+  // Growing corner-bending snake (starts at length 2, grows segment-by-segment up to 14 as dots are eaten!)
+  const MAX_SEG = 14;
+  const startLen = 2;
+  const baseKeys = tour.steps.map((_, idx) => stepTime(idx));
+  const fullKeyTimes = [...baseKeys, fmtT(RESET_AT), "1"].join(";");
 
-  const snakeSegments = [
-    { size: 15, opacity: 1, delay: "0s" },
-    { size: 13.5, opacity: 0.86, delay: "-0.1s" },
-    { size: 12, opacity: 0.7, delay: "-0.2s" },
-    { size: 10.5, opacity: 0.54, delay: "-0.3s" },
-    { size: 9, opacity: 0.38, delay: "-0.4s" },
-    { size: 7.5, opacity: 0.24, delay: "-0.5s" },
-    { size: 6, opacity: 0.14, delay: "-0.6s" },
-  ]
-    .map((seg, idx) => {
-      const half = seg.size / 2;
-      const rx = Math.max(2, seg.size * 0.32);
-      return `<g opacity="${seg.opacity}">
-      ${idx === 0 ? `<rect x="-10" y="-10" width="20" height="20" rx="6" fill="${t.warm}" opacity="0.28"/>` : ""}
-      <rect x="${-half}" y="${-half}" width="${seg.size}" height="${seg.size}" rx="${rx}" fill="${t.warm}"${idx === 0 ? ` stroke="#FFF3DF" stroke-opacity="0.7" stroke-width="1"` : ""}/>
-      <animateMotion path="${snakePath}" dur="30s" begin="${seg.delay}" repeatCount="indefinite" />
-    </g>`;
-    })
-    .join("\n");
+  const snakeSegments = [];
+  for (let s = MAX_SEG - 1; s >= 0; s--) {
+    const isHead = s === 0;
+    const size = isHead ? 15.5 : Math.max(9.5, 14.5 - s * 0.36);
+    const half = (size / 2).toFixed(2);
+    const rx = Math.max(2.6, size * 0.32).toFixed(2);
+    const segOpacity = isHead ? 1 : Number(Math.max(0.45, 0.96 - s * 0.038).toFixed(2));
+    const segFill = isHead ? t.warm : mode === "dark" ? (s % 2 === 0 ? "#F59B4C" : "#E58534") : (s % 2 === 0 ? "#D9772B" : "#C4631B");
+
+    // Exact grid trail lagging s steps behind the head
+    const coords = tour.steps.map((_, idx) => {
+      const target = tour.steps[Math.max(0, idx - s)];
+      const cx = gx + target.w * step + cell / 2;
+      const cy = gy + target.d * step + cell / 2;
+      return `${cx},${cy}`;
+    });
+    const lastCoord = coords[coords.length - 1];
+    const startCoord = coords[0];
+    const translateVals = [...coords, lastCoord, startCoord].join(";");
+
+    // Growth unlock: segment s appears only after eating enough dots!
+    let opacityAnim = "";
+    let initOpacity = segOpacity;
+    if (s >= startLen && tour.totalActive > 0) {
+      initOpacity = 0;
+      const neededEats = Math.max(
+        1,
+        Math.round(((s - startLen + 1) / (MAX_SEG - startLen)) * tour.totalActive * 0.92)
+      );
+      const unlockIdx = tour.eatenAtStep.findIndex((cnt) => cnt >= neededEats);
+      const tUnlock = unlockIdx === -1 ? PLAY_END : (unlockIdx / numSteps) * PLAY_END;
+      opacityAnim = `<animate attributeName="opacity" calcMode="discrete" values="0;${segOpacity};${segOpacity};0" keyTimes="0;${fmtT(tUnlock)};${fmtT(RESET_AT)};1" dur="${DUR}s" repeatCount="indefinite" />`;
+    }
+
+    const headDecor = isHead
+      ? `<rect x="-9.5" y="-9.5" width="19" height="19" rx="6" fill="${t.warm}" opacity="0.28"/>` +
+        `<rect x="${-half}" y="${-half}" width="${size}" height="${size}" rx="${rx}" fill="${segFill}" stroke="#FFF3DF" stroke-opacity="0.72" stroke-width="1"/>` +
+        `<circle cx="-3" cy="-2.2" r="1.4" fill="#182228"/>` +
+        `<circle cx="3" cy="-2.2" r="1.4" fill="#182228"/>`
+      : `<rect x="${-half}" y="${-half}" width="${size}" height="${size}" rx="${rx}" fill="${segFill}" />`;
+
+    snakeSegments.push(
+      `<g opacity="${initOpacity}">` +
+        headDecor +
+        opacityAnim +
+        `<animateTransform attributeName="transform" type="translate" calcMode="linear" values="${translateVals}" keyTimes="${fullKeyTimes}" dur="${DUR}s" repeatCount="indefinite" />` +
+        `</g>`
+    );
+  }
+
+  // Progress bar tracks ACTUAL eaten dot count!
+  const progVals = [
+    ...tour.eatenAtStep.map((cnt) =>
+      Math.round((cnt / Math.max(1, tour.totalActive)) * gridW)
+    ),
+    gridW,
+    0,
+  ].join(";");
 
   const legendX = gx + gridW - 118;
   const legendChips = levels
@@ -839,11 +962,11 @@ function renderContributionsCardSvg(mode, data) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" fill="none">
   <defs>
     <clipPath id="gridClip-${mode}">
-      <rect x="${gx - 1}" y="${gy - 1}" width="${gridW + 2}" height="${gridH + 2}" rx="6"/>
+      <rect x="${gx - 2}" y="${gy - 2}" width="${gridW + 4}" height="${gridH + 4}" rx="6"/>
     </clipPath>
     <linearGradient id="progGrad-${mode}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${t.accentDeep}"/>
-      <stop offset="65%" stop-color="${t.accent}"/>
+      <stop offset="62%" stop-color="${t.accent}"/>
       <stop offset="100%" stop-color="${t.warm}"/>
     </linearGradient>
     <style>
@@ -857,8 +980,8 @@ function renderContributionsCardSvg(mode, data) {
   <!-- Header -->
   <rect x="34" y="26" width="6" height="20" rx="3" fill="${t.warm}"/>
   <text x="52" y="42" fill="${t.ink}" class="f-sans" font-size="16" font-weight="700">365-Day Contribution Matrix</text>
-  <rect x="820" y="22" width="346" height="28" rx="14" fill="${t.accentSoft}" stroke="${t.accent}" stroke-opacity="0.28"/>
-  <text x="993" y="40" text-anchor="middle" fill="${t.accent}" class="f-mono" font-size="10.8" font-weight="700">${data.totalContributions.toLocaleString("en-US")} CONTRIBUTIONS · ${cols} WEEKS · LIVE</text>
+  <rect x="780" y="22" width="386" height="28" rx="14" fill="${t.accentSoft}" stroke="${t.accent}" stroke-opacity="0.28"/>
+  <text x="973" y="40" text-anchor="middle" fill="${t.accent}" class="f-mono" font-size="10.6" font-weight="700">${data.totalContributions.toLocaleString("en-US")} CONTRIBUTIONS · ${cols} WEEKS · GROWS TO ${MAX_SEG}</text>
 
   <!-- Month labels -->
   ${monthLabels.join("\n  ")}
@@ -868,16 +991,16 @@ function renderContributionsCardSvg(mode, data) {
   <text x="${gx - 12}" y="${gy + 3 * step + 12}" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">Wed</text>
   <text x="${gx - 12}" y="${gy + 5 * step + 12}" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">Fri</text>
 
-  <!-- Clipped Grid + Strictly Inside-Border Animated Snake -->
+  <!-- Clipped Grid + Eating and Growing Amber Snake -->
   <g clip-path="url(#gridClip-${mode})">
     ${rects.join("\n    ")}
-    ${snakeSegments}
+    ${snakeSegments.join("\n    ")}
   </g>
 
-  <!-- Synced Progress Track -->
+  <!-- Synced Progress Track (grows only as real dots are eaten) -->
   <rect x="${gx}" y="236" width="${gridW}" height="5" rx="2.5" fill="${t.barBg}"/>
   <rect x="${gx}" y="236" width="0" height="5" rx="2.5" fill="url(#progGrad-${mode})">
-    <animate attributeName="width" values="0;${gridW};0" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="width" calcMode="linear" values="${progVals}" keyTimes="${fullKeyTimes}" dur="${DUR}s" repeatCount="indefinite"/>
   </rect>
 
   <!-- Footer stats and legend -->
