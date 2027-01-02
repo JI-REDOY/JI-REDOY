@@ -13,5 +13,5 @@
   <text x="28" y="79" fill="#4A645E" class="f-sans" font-size="13.8">Verified BD buy &amp; sell marketplace with Stripe &amp; AI help.</text>
   <line x1="28" y1="98" x2="564" y2="98" stroke="#E3ECE7"/>
   <text x="28" y="123" fill="#6E8781" class="f-mono" font-size="11.5">Next.js 15 · Express 5 · MongoDB</text>
-  <text x="564" y="123" text-anchor="end" fill="#D9772B" class="f-mono" font-size="11.5" font-weight="700">bechedaw.com ↗</text>
+  <text x="564" y="123" text-anchor="end" fill="#D9772B" class="f-mono" font-size="11.5" font-weight="700">bechedaw-x.vercel.app ↗</text>
 </svg>

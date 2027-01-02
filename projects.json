@@ -6,8 +6,8 @@
     "accent": "warm",
     "desc": "Verified BD buy & sell marketplace with Stripe & AI help.",
     "stack": "Next.js 15 · Express 5 · MongoDB",
-    "host": "bechedaw.com",
-    "liveUrl": "https://bechedaw.com",
+    "host": "bechedaw-x.vercel.app",
+    "liveUrl": "https://bechedaw-x.vercel.app",
     "links": [
       { "label": "BecheDaw", "sub": "FE", "url": "https://github.com/JI-REDOY/bechedaw-client", "color": "F59B4C" },
       { "label": "BecheDaw", "sub": "BE", "url": "https://github.com/JI-REDOY/bechedaw-server", "color": "F59B4C", "logo": "nodedotjs" }
@@ -20,8 +20,8 @@
     "accent": "accent",
     "desc": "Role-based device repair booking & service dashboard app.",
     "stack": "Next.js 16 · Express · MongoDB",
-    "host": "fixlab.vercel.app",
-    "liveUrl": "https://fixlab.vercel.app",
+    "host": "fixlab-x.vercel.app",
+    "liveUrl": "https://fixlab-x.vercel.app",
     "links": [
       { "label": "FixLab", "sub": "FE", "url": "https://github.com/JI-REDOY/fixlab-client", "color": "4FD1BE" },
       { "label": "FixLab", "sub": "BE", "url": "https://github.com/JI-REDOY/fixlab-server", "color": "4FD1BE", "logo": "nodedotjs" }
@@ -34,11 +34,11 @@
     "accent": "warm",
     "desc": "Hourly booking platform for creative photography & audio studios.",
     "stack": "Next.js 16 · BetterAuth · MongoDB",
-    "host": "studioclient.vercel.app",
-    "liveUrl": "https://studioclient.vercel.app",
+    "host": "studiospace-x.vercel.app",
+    "liveUrl": "https://studiospace-x.vercel.app",
     "links": [
-      { "label": "StudioSpace", "sub": "FE", "url": "https://github.com/JI-REDOY/studioclient", "color": "F59B4C" },
-      { "label": "StudioSpace", "sub": "BE", "url": "https://github.com/JI-REDOY/studioserver", "color": "F59B4C", "logo": "nodedotjs" }
+      { "label": "StudioSpace", "sub": "FE", "url": "https://github.com/JI-REDOY/studiospacex-client", "color": "F59B4C" },
+      { "label": "StudioSpace", "sub": "BE", "url": "https://github.com/JI-REDOY/studiospacex-server", "color": "F59B4C", "logo": "nodedotjs" }
     ]
   },
   {
@@ -74,8 +74,8 @@
     "accent": "accent",
     "desc": "ATS resume scoring, AI coach, mock interviews & live chat.",
     "stack": "React · Node.js · Socket.IO",
-    "host": "creative-career-ai.web.app",
-    "liveUrl": "https://creative-career-ai.web.app",
+    "host": "career-connect-ai.vercel.app",
+    "liveUrl": "https://career-connect-ai.vercel.app",
     "links": [
       { "label": "Career AI", "sub": "FE", "url": "https://github.com/JI-REDOY/career-connect-ai", "color": "4FD1BE" },
       { "label": "Career AI", "sub": "BE", "url": "https://github.com/JI-REDOY/ai-server", "color": "4FD1BE", "logo": "nodedotjs" }

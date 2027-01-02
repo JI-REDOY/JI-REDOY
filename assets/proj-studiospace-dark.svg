@@ -13,5 +13,5 @@
   <text x="28" y="79" fill="#87A19D" class="f-sans" font-size="13.8">Hourly booking platform for creative photography &amp; audio studios.</text>
   <line x1="28" y1="98" x2="564" y2="98" stroke="#18262E"/>
   <text x="28" y="123" fill="#5B7571" class="f-mono" font-size="11.5">Next.js 16 · BetterAuth · MongoDB</text>
-  <text x="564" y="123" text-anchor="end" fill="#F59B4C" class="f-mono" font-size="11.5" font-weight="700">studioclient.vercel.app ↗</text>
+  <text x="564" y="123" text-anchor="end" fill="#F59B4C" class="f-mono" font-size="11.5" font-weight="700">studiospace-x.vercel.app ↗</text>
 </svg>

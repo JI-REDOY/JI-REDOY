@@ -113,8 +113,8 @@ const NAV_LINKS = [
   { slug: "email", label: "Email", url: "mailto:aridoy102536@gmail.com", accent: "warm", icon: "mail" },
   { slug: "whatsapp", label: "WhatsApp", url: "https://wa.me/8801535798573", accent: "accent", icon: "chat" },
   { slug: "facebook", label: "Facebook", url: "https://www.facebook.com/ji.redoy.25", accent: "blue", icon: "fb" },
-  { slug: "bechedaw", label: "BecheDaw", url: "https://bechedaw.com", accent: "warm", featured: true, icon: "bag" },
-  { slug: "fixlab", label: "FixLab", url: "https://fixlab.vercel.app", accent: "accent", featured: true, icon: "wrench" },
+  { slug: "bechedaw", label: "BecheDaw", url: "https://bechedaw-x.vercel.app", accent: "warm", featured: true, icon: "bag" },
+  { slug: "fixlab", label: "FixLab", url: "https://fixlab-x.vercel.app", accent: "accent", featured: true, icon: "wrench" },
 ];
 
 const MORE_BUILDS = [
