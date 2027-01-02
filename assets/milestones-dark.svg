@@ -10,7 +10,7 @@
       <rect x="32" y="22" width="217" height="92" rx="14" fill="#142027" stroke="#20313B"/>
       <rect x="48" y="38" width="28" height="4" rx="2" fill="#4FD1BE"/>
       <text x="48" y="58" fill="#5B7571" class="f-mono" font-size="10" font-weight="700">TOTAL COMMITS</text>
-      <text x="48" y="86" fill="#ECF4F1" class="f-sans" font-size="23" font-weight="800" letter-spacing="-0.6">390+</text>
+      <text x="48" y="86" fill="#ECF4F1" class="f-sans" font-size="23" font-weight="800" letter-spacing="-0.6">391+</text>
       <text x="48" y="103" fill="#4FD1BE" class="f-sans" font-size="11" font-weight="600">Active</text>
 
       <rect x="261" y="22" width="217" height="92" rx="14" fill="#142027" stroke="#20313B"/>
