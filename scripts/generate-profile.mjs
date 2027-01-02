@@ -101,6 +101,61 @@ const THEMES = {
 const PROJECTS_START = "<!-- PROJECTS:START -->";
 const PROJECTS_END = "<!-- PROJECTS:END -->";
 
+const MORE_BUILDS = [
+  { slug: "speakstep", name: "SpeakStep AI", tag: "VOICE", url: "https://speakstep-one.vercel.app", accent: "accent" },
+  { slug: "bazardor", name: "Bazar Dor", tag: "TRACKER", url: "https://daily-bazar-dor-peach.vercel.app", accent: "warm" },
+  { slug: "fitlog", name: "FitLog", tag: "FITNESS", url: "https://fit-log-pi-three.vercel.app", accent: "accent" },
+];
+
+const STACK_PODS = [
+  {
+    title: "FRONTEND & UI",
+    accent: "accent",
+    items: [
+      { label: "Next.js 16", dot: "#ECF4F1" },
+      { label: "React 19", dot: "#61DAFB" },
+      { label: "TypeScript", dot: "#3178C6" },
+      { label: "Tailwind v4", dot: "#38BDF8" },
+      { label: "JavaScript", dot: "#F0DB4F" },
+      { label: "HTML5 / CSS3", dot: "#E3623B" },
+      { label: "Vite", dot: "#9B87F5" },
+      { label: "Responsive UI", dot: "#4FD1BE" },
+    ],
+  },
+  {
+    title: "BACKEND & DATA",
+    accent: "warm",
+    items: [
+      { label: "Node.js", dot: "#68A063" },
+      { label: "Express", dot: "#CBD5E1" },
+      { label: "MongoDB", dot: "#47A248" },
+      { label: "Mongoose", dot: "#C85A4A" },
+      { label: "BetterAuth", dot: "#F59B4C" },
+      { label: "Socket.IO", dot: "#94A3B8" },
+      { label: "Firebase", dot: "#FFCA28" },
+      { label: "Stripe", dot: "#635BFF" },
+    ],
+  },
+  {
+    title: "AI & SHIPPING",
+    accent: "accent",
+    items: [
+      { label: "Gemini AI", dot: "#4FD1BE" },
+      { label: "Groq LLM", dot: "#F59B4C" },
+      { label: "REST APIs", dot: "#38BDF8" },
+      { label: "Web Speech", dot: "#4FD1BE" },
+      { label: "PWA", dot: "#F59B4C" },
+      { label: "Cloudinary", dot: "#5B9BD5" },
+      { label: "Git / GitHub", dot: "#F05032" },
+      { label: "Vercel", dot: "#ECF4F1" },
+    ],
+  },
+];
+
+function chipSlug(label, sub) {
+  return `${label}-${sub || "code"}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 function buildProjectsReadmeBlock(projects) {
   const rows = [];
   for (let i = 0; i < projects.length; i += 2) {
@@ -114,19 +169,22 @@ function buildProjectsReadmeBlock(projects) {
     rows.push(`<p align="center">${cells}</p>`);
   }
 
-  const allLinks = projects.flatMap((p) => p.links || []);
-  const rowBreak = Math.ceil(allLinks.length / 2);
-  const badgeTag = (l) => {
-    const label = encodeURIComponent(l.label).replace(/-/g, "--");
-    const sub = encodeURIComponent(l.sub || "Source").replace(/-/g, "--");
-    const logo = l.logo || "github";
-    const color = l.color || "4FD1BE";
-    return `<a href="${l.url}"><img src="https://img.shields.io/badge/${label}-${sub}-142027?style=flat-square&logo=${logo}&logoColor=${color}" alt="${esc(l.label)} ${esc(l.sub || "Source")}" /></a>`;
+  // Group source chips so pairs (FE/BE) NEVER split across lines!
+  const chipTag = (l) => {
+    const id = chipSlug(l.label, l.sub);
+    return `<a href="${l.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-${id}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/chip-${id}-light.svg" /><img height="30" src="./assets/chip-${id}-dark.svg" alt="${esc(l.label)} ${esc(l.sub || "Source")}" /></picture></a>`;
   };
-  const badgeRow1 = allLinks.slice(0, rowBreak).map(badgeTag).join(" ");
-  const badgeRow2 = allLinks.slice(rowBreak).map(badgeTag).join(" ");
+  const firstTwoLinks = projects.slice(0, 2).flatMap((p) => p.links || []);
+  const restLinks = projects.slice(2).flatMap((p) => p.links || []);
+  const row1 = firstTwoLinks.map(chipTag).join(" ");
+  const row2 = restLinks.map(chipTag).join(" ");
 
-  return `${PROJECTS_START}\n${rows.join("\n\n")}\n\n<p align="center">\n  ${badgeRow1}\n  <br />\n  ${badgeRow2}\n</p>\n${PROJECTS_END}`;
+  const moreRow = MORE_BUILDS.map(
+    (m) =>
+      `<a href="${m.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/more-${m.slug}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/more-${m.slug}-light.svg" /><img height="36" src="./assets/more-${m.slug}-dark.svg" alt="${esc(m.name)}" /></picture></a>`
+  ).join("&#32;");
+
+  return `${PROJECTS_START}\n${rows.join("\n\n")}\n\n<p align="center">${row1}<br />${row2}</p>\n\n<p align="center">${moreRow}</p>\n${PROJECTS_END}`;
 }
 
 function updateReadmeProjects(projects) {
@@ -1011,6 +1069,87 @@ function renderContributionsCardSvg(mode, data) {
 </svg>`;
 }
 
+function renderRepoChipSvg(mode, link) {
+  const t = THEMES[mode];
+  const isWarm = (link.color || "").toUpperCase().includes("F59B4C");
+  const accent = isWarm ? t.warm : t.accent;
+  const subLabel = link.sub === "Source" ? "Code" : link.sub || "Code";
+  const text = `${link.label} · ${subLabel}`;
+  const w = Math.max(108, Math.round(text.length * 7.1 + 42));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="30" viewBox="0 0 ${w} 30" fill="none">
+  <defs>
+    <style>
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.6" y="0.6" width="${w - 1.2}" height="28.8" rx="9" fill="${t.cardAlt}" stroke="${t.border}" stroke-width="1.2"/>
+  <circle cx="14" cy="15" r="3.4" fill="${accent}"/>
+  <text x="24" y="19" fill="${t.ink}" class="f-mono" font-size="11" font-weight="600">${esc(link.label)} <tspan fill="${t.soft}">·</tspan> <tspan fill="${accent}">${esc(subLabel)}</tspan></text>
+  <text x="${w - 11}" y="19" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">↗</text>
+</svg>`;
+}
+
+function renderMoreBuildSvg(mode, item) {
+  const t = THEMES[mode];
+  const accent = item.accent === "warm" ? t.warm : t.accent;
+  const accentBg = item.accent === "warm" ? t.warmSoft : t.accentSoft;
+  const w = 216;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="36" viewBox="0 0 ${w} 36" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.6" y="0.6" width="${w - 1.2}" height="34.8" rx="11" fill="${t.card}" stroke="${t.border}" stroke-width="1.2"/>
+  <text x="15" y="22.5" fill="${t.ink}" class="f-sans" font-size="12.5" font-weight="700">${esc(item.name)}</text>
+  <rect x="${w - 82}" y="9" width="56" height="18" rx="9" fill="${accentBg}"/>
+  <text x="${w - 54}" y="21.2" text-anchor="middle" fill="${accent}" class="f-mono" font-size="8.8" font-weight="700">${esc(item.tag)}</text>
+  <text x="${w - 12}" y="22" text-anchor="end" fill="${accent}" class="f-mono" font-size="11">↗</text>
+</svg>`;
+}
+
+function renderStackBentoSvg(mode) {
+  const t = THEMES[mode];
+  const pods = STACK_PODS.map((pod, pIdx) => {
+    const px = 28 + pIdx * 388;
+    const accent = pod.accent === "warm" ? t.warm : t.accent;
+    const accentBg = pod.accent === "warm" ? t.warmSoft : t.accentSoft;
+    const chips = pod.items
+      .map((item, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const cx = px + 18 + col * 171;
+        const cy = 112 + row * 40;
+        const dotColor = mode === "light" && item.dot === "#ECF4F1" ? "#0F2622" : mode === "light" && item.dot === "#CBD5E1" ? "#475569" : item.dot;
+        return `<rect x="${cx}" y="${cy}" width="161" height="31" rx="9" fill="${t.card}" stroke="${t.border}"/>
+        <circle cx="${cx + 15}" cy="${cy + 15.5}" r="4" fill="${dotColor}"/>
+        <text x="${cx + 27}" y="${cy + 19.5}" fill="${t.ink}" class="f-sans" font-size="12" font-weight="600">${esc(item.label)}</text>`;
+      })
+      .join("\n      ");
+
+    return `
+    <rect x="${px}" y="60" width="368" height="222" rx="16" fill="${t.cardAlt}" stroke="${t.border}"/>
+    <rect x="${px + 18}" y="76" width="136" height="22" rx="11" fill="${accentBg}"/>
+    <text x="${px + 86}" y="90.5" text-anchor="middle" fill="${accent}" class="f-mono" font-size="9.5" font-weight="700">${esc(pod.title)}</text>
+    ${chips}`;
+  }).join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="306" viewBox="0 0 1200 306" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="304.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+  <rect x="28" y="24" width="6" height="20" rx="3" fill="${t.accent}"/>
+  <text x="46" y="40" fill="${t.ink}" class="f-sans" font-size="16" font-weight="700">Core Engineering Stack</text>
+  <text x="1172" y="39" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="11">24 PRODUCTION TOOLS AND TECHNOLOGIES</text>
+  ${pods}
+</svg>`;
+}
+
 function renderStackHeaderSvg(mode) {
   const t = THEMES[mode];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" fill="none">
@@ -1035,14 +1174,27 @@ async function main() {
   const projectsOnly = process.argv.includes("--cards-only");
   const stamp = getDhakaStamp();
 
-  // Remove stale proj-*.svg files when projects.json changes
+  // Remove stale proj-*.svg, chip-*.svg, more-*.svg files when projects.json changes
   const validProjFiles = new Set();
   for (const p of projects) {
     validProjFiles.add(`proj-${p.slug}-dark.svg`);
     validProjFiles.add(`proj-${p.slug}-light.svg`);
+    for (const l of p.links || []) {
+      const id = chipSlug(l.label, l.sub);
+      validProjFiles.add(`chip-${id}-dark.svg`);
+      validProjFiles.add(`chip-${id}-light.svg`);
+    }
+  }
+  const validMoreFiles = new Set();
+  for (const m of MORE_BUILDS) {
+    validMoreFiles.add(`more-${m.slug}-dark.svg`);
+    validMoreFiles.add(`more-${m.slug}-light.svg`);
   }
   for (const f of fs.readdirSync(OUT_DIR)) {
-    if (f.startsWith("proj-") && f.endsWith(".svg") && !validProjFiles.has(f)) {
+    if ((f.startsWith("proj-") || f.startsWith("chip-")) && f.endsWith(".svg") && !validProjFiles.has(f)) {
+      fs.unlinkSync(path.join(OUT_DIR, f));
+    }
+    if (f.startsWith("more-") && f.endsWith(".svg") && !validMoreFiles.has(f)) {
       fs.unlinkSync(path.join(OUT_DIR, f));
     }
   }
@@ -1053,7 +1205,21 @@ async function main() {
         path.join(OUT_DIR, `proj-${p.slug}-${mode}.svg`),
         renderSingleProjectCardSvg(mode, p)
       );
+      for (const l of p.links || []) {
+        const id = chipSlug(l.label, l.sub);
+        fs.writeFileSync(
+          path.join(OUT_DIR, `chip-${id}-${mode}.svg`),
+          renderRepoChipSvg(mode, l)
+        );
+      }
     }
+    for (const m of MORE_BUILDS) {
+      fs.writeFileSync(
+        path.join(OUT_DIR, `more-${m.slug}-${mode}.svg`),
+        renderMoreBuildSvg(mode, m)
+      );
+    }
+    fs.writeFileSync(path.join(OUT_DIR, `stack-bento-${mode}.svg`), renderStackBentoSvg(mode));
     fs.writeFileSync(path.join(OUT_DIR, `stack-header-${mode}.svg`), renderStackHeaderSvg(mode));
   }
   updateReadmeProjects(projects);

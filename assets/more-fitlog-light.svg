@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="36" viewBox="0 0 216 36" fill="none">
+  <defs>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.6" y="0.6" width="214.8" height="34.8" rx="11" fill="#FFFFFF" stroke="#D2DFD8" stroke-width="1.2"/>
+  <text x="15" y="22.5" fill="#0F2622" class="f-sans" font-size="12.5" font-weight="700">FitLog</text>
+  <rect x="134" y="9" width="56" height="18" rx="9" fill="#DDF0E9"/>
+  <text x="162" y="21.2" text-anchor="middle" fill="#0F5C56" class="f-mono" font-size="8.8" font-weight="700">FITNESS</text>
+  <text x="204" y="22" text-anchor="end" fill="#0F5C56" class="f-mono" font-size="11">↗</text>
+</svg>
