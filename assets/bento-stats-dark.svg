@@ -12,32 +12,32 @@
   <rect x="0.75" y="0.75" width="1198.5" height="366.5" rx="22" fill="#0F171C" stroke="#20313B" stroke-width="1.5"/>
 
   <text x="32" y="38" fill="#ECF4F1" class="f-sans" font-size="15.5" font-weight="700" letter-spacing="-0.2">Live Engineering Telemetry</text>
-  <text x="1168" y="38" text-anchor="end" fill="#5B7571" class="f-mono" font-size="11.5">LOCAL BASELINE · ACTIONS AUTO-SYNCS LIVE</text>
+  <text x="1168" y="38" text-anchor="end" fill="#5B7571" class="f-mono" font-size="11.5">AUTO-SYNCED VIA GITHUB GRAPHQL</text>
 
   
       <rect x="32" y="58" width="272" height="106" rx="16" fill="#142027" stroke="#20313B"/>
       <rect x="54" y="78" width="8" height="8" rx="4" fill="#4FD1BE"/>
       <text x="70" y="86.5" fill="#87A19D" class="f-sans" font-size="12.5" font-weight="600">Total Contributions</text>
-      <text x="54" y="128" fill="#ECF4F1" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">533</text>
+      <text x="54" y="128" fill="#ECF4F1" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">388</text>
       <text x="54" y="149" fill="#5B7571" class="f-mono" font-size="11">Live calendar</text>
 
       <rect x="320" y="58" width="272" height="106" rx="16" fill="#142027" stroke="#20313B"/>
       <rect x="342" y="78" width="8" height="8" rx="4" fill="#F59B4C"/>
       <text x="358" y="86.5" fill="#87A19D" class="f-sans" font-size="12.5" font-weight="600">Current Streak</text>
       <text x="342" y="128" fill="#ECF4F1" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">3d</text>
-      <text x="342" y="149" fill="#5B7571" class="f-mono" font-size="11">Longest 8d</text>
+      <text x="342" y="149" fill="#5B7571" class="f-mono" font-size="11">Longest 6d</text>
 
       <rect x="608" y="58" width="272" height="106" rx="16" fill="#142027" stroke="#20313B"/>
       <rect x="630" y="78" width="8" height="8" rx="4" fill="#4FD1BE"/>
       <text x="646" y="86.5" fill="#87A19D" class="f-sans" font-size="12.5" font-weight="600">Public Repos</text>
       <text x="630" y="128" fill="#ECF4F1" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">45</text>
-      <text x="630" y="149" fill="#5B7571" class="f-mono" font-size="11">24 stars earned</text>
+      <text x="630" y="149" fill="#5B7571" class="f-mono" font-size="11">0 stars earned</text>
 
       <rect x="896" y="58" width="272" height="106" rx="16" fill="#142027" stroke="#20313B"/>
       <rect x="918" y="78" width="8" height="8" rx="4" fill="#F59B4C"/>
       <text x="934" y="86.5" fill="#87A19D" class="f-sans" font-size="12.5" font-weight="600">Commits &amp; PRs</text>
-      <text x="918" y="128" fill="#ECF4F1" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">387</text>
-      <text x="918" y="149" fill="#5B7571" class="f-mono" font-size="11">18 PRs · 12 followers</text>
+      <text x="918" y="128" fill="#ECF4F1" class="f-sans" font-size="34" font-weight="800" letter-spacing="-1">360</text>
+      <text x="918" y="149" fill="#5B7571" class="f-mono" font-size="11">0 PRs · 0 followers</text>
 
   <!-- Bottom Left: Top Languages -->
   <rect x="32" y="182" width="552" height="156" rx="16" fill="#142027" stroke="#20313B"/>
@@ -45,83 +45,78 @@
   <text x="562" y="216" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11">BY CODE VOLUME</text>
   <rect x="54" y="246" width="508" height="16" rx="8" fill="#1A2932"/>
   <g clip-path="url(#langClip-dark)">
-    <rect x="54.0" y="246" width="234.7" height="16" fill="#3178C6"/>
-<rect x="288.7" y="246" width="126.0" height="16" fill="#E6C245"/>
-<rect x="414.7" y="246" width="83.3" height="16" fill="#2FA4A9"/>
-<rect x="498.0" y="246" width="41.1" height="16" fill="#E3623B"/>
-<rect x="539.1" y="246" width="22.9" height="16" fill="#7F9894"/>
+    <rect x="54.0" y="246" width="410.0" height="16" fill="#3178C6"/>
+<rect x="464.0" y="246" width="76.7" height="16" fill="#E6C245"/>
+<rect x="540.7" y="246" width="13.2" height="16" fill="#2FA4A9"/>
+<rect x="553.9" y="246" width="8.1" height="16" fill="#E3623B"/>
   </g>
   
       <circle cx="59" cy="286" r="4.5" fill="#3178C6"/>
       <text x="70" y="290" fill="#ECF4F1" class="f-sans" font-size="12.5" font-weight="600">TypeScript</text>
-      <text x="214" y="290" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">46.2%</text>
+      <text x="214" y="290" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">80.7%</text>
 
       <circle cx="231" cy="286" r="4.5" fill="#E6C245"/>
       <text x="242" y="290" fill="#ECF4F1" class="f-sans" font-size="12.5" font-weight="600">JavaScript</text>
-      <text x="386" y="290" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">24.8%</text>
+      <text x="386" y="290" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">15.1%</text>
 
       <circle cx="403" cy="286" r="4.5" fill="#2FA4A9"/>
       <text x="414" y="290" fill="#ECF4F1" class="f-sans" font-size="12.5" font-weight="600">CSS</text>
-      <text x="558" y="290" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">16.4%</text>
+      <text x="558" y="290" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">2.6%</text>
 
       <circle cx="59" cy="312" r="4.5" fill="#E3623B"/>
       <text x="70" y="316" fill="#ECF4F1" class="f-sans" font-size="12.5" font-weight="600">HTML</text>
-      <text x="214" y="316" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">8.1%</text>
-
-      <circle cx="231" cy="312" r="4.5" fill="#7F9894"/>
-      <text x="242" y="316" fill="#ECF4F1" class="f-sans" font-size="12.5" font-weight="600">Other</text>
-      <text x="386" y="316" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">4.5%</text>
+      <text x="214" y="316" text-anchor="end" fill="#87A19D" class="f-mono" font-size="11.5">1.6%</text>
 
   <!-- Bottom Right: 12-Month Output -->
   <rect x="608" y="182" width="560" height="156" rx="16" fill="#142027" stroke="#20313B"/>
   <text x="636" y="208" fill="#ECF4F1" class="f-sans" font-size="14" font-weight="700">12-Month Contribution Cadence</text>
-  <text x="1142" y="208" text-anchor="end" fill="#F59B4C" class="f-mono" font-size="11">PEAK: 63</text>
+  <text x="1142" y="208" text-anchor="end" fill="#F59B4C" class="f-mono" font-size="11">PEAK: 218</text>
   
       <rect x="636" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="636" y="267" width="24" height="37" rx="6" fill="#4FD1BE"/>
+      <rect x="636" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="648" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">F</text>
 
       <rect x="678" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="678" y="259" width="24" height="45" rx="6" fill="#4FD1BE"/>
+      <rect x="678" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="690" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">M</text>
 
       <rect x="720" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="720" y="249" width="24" height="55" rx="6" fill="#4FD1BE"/>
+      <rect x="720" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="732" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">A</text>
 
       <rect x="762" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="762" y="256" width="24" height="48" rx="6" fill="#4FD1BE"/>
+      <rect x="762" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="774" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">M</text>
 
       <rect x="804" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="804" y="240" width="24" height="64" rx="6" fill="#4FD1BE"/>
+      <rect x="804" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="816" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">J</text>
 
       <rect x="846" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="846" y="235" width="24" height="69" rx="6" fill="#4FD1BE"/>
+      <rect x="846" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="858" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">J</text>
 
       <rect x="888" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="888" y="245" width="24" height="59" rx="6" fill="#4FD1BE"/>
+      <rect x="888" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="900" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">A</text>
 
       <rect x="930" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="930" y="227" width="24" height="77" rx="6" fill="#4FD1BE"/>
+      <rect x="930" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="942" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">S</text>
 
       <rect x="972" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="972" y="220" width="24" height="84" rx="6" fill="#F59B4C"/>
+      <rect x="972" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="984" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">O</text>
 
       <rect x="1014" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="1014" y="239" width="24" height="65" rx="6" fill="#4FD1BE"/>
+      <rect x="1014" y="269" width="24" height="35" rx="6" fill="#4FD1BE"/>
       <text x="1026" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">N</text>
 
       <rect x="1056" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="1056" y="248" width="24" height="56" rx="6" fill="#4FD1BE"/>
+      <rect x="1056" y="220" width="24" height="84" rx="6" fill="#F59B4C"/>
       <text x="1068" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">D</text>
 
       <rect x="1098" y="220" width="24" height="84" rx="6" fill="#1A2932"/>
-      <rect x="1098" y="253" width="24" height="51" rx="6" fill="#4FD1BE"/>
+      <rect x="1098" y="296" width="24" height="8" rx="6" fill="#4FD1BE"/>
       <text x="1110" y="322" text-anchor="middle" fill="#5B7571" class="f-mono" font-size="10.5">J</text>
 </svg>
