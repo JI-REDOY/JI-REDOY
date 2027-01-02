@@ -41,6 +41,7 @@ const FALLBACK_DATA = {
     2, 0, 4, 3, 1, 5, 2, 0, 6, 4, 3, 2, 7, 5, 1,
     0, 3, 6, 8, 4, 2, 1, 0, 5, 3, 4, 6, 2, 5, 7,
   ],
+  calendarWeeks: [],
   source: "baseline",
 };
 
@@ -259,9 +260,8 @@ async function fetchLiveGitHubData() {
     const u = json?.data?.user;
     if (!u) throw new Error("Missing user node");
 
-    const allDays = u.contributionsCollection.contributionCalendar.weeks.flatMap(
-      (w) => w.contributionDays
-    );
+    const allWeeks = u.contributionsCollection.contributionCalendar.weeks || [];
+    const allDays = allWeeks.flatMap((w) => w.contributionDays);
     const { current, longest } = computeStreaks(allDays);
 
     const monthMap = new Map();
@@ -328,6 +328,7 @@ async function fetchLiveGitHubData() {
       monthlyCommits: monthlyCommits.length >= 6 ? monthlyCommits : FALLBACK_DATA.monthlyCommits,
       monthLabels: monthLabels.length >= 6 ? monthLabels : FALLBACK_DATA.monthLabels,
       dailyLast30: dailyLast30.length >= 14 ? dailyLast30 : FALLBACK_DATA.dailyLast30,
+      calendarWeeks: allWeeks,
       source: "live",
     };
   } catch (err) {
@@ -698,6 +699,195 @@ function renderFooterSvg(mode, stamp) {
 </svg>`;
 }
 
+function buildFallbackCalendarWeeks() {
+  const weeks = [];
+  const start = new Date();
+  start.setDate(start.getDate() - 53 * 7);
+  for (let w = 0; w < 53; w++) {
+    const days = [];
+    for (let d = 0; d < 7; d++) {
+      const dt = new Date(start.getTime() + (w * 7 + d) * 86400000);
+      const iso = dt.toISOString().slice(0, 10);
+      const wave = (w * 3 + d * 5) % 11;
+      const count = w > 48 ? (wave % 6) + 1 : wave < 4 ? 0 : wave % 5;
+      days.push({ date: iso, contributionCount: count });
+    }
+    weeks.push({ contributionDays: days });
+  }
+  return weeks;
+}
+
+function renderContributionsCardSvg(mode, data) {
+  const t = THEMES[mode];
+  const levels =
+    mode === "dark"
+      ? ["#16232B", "#114140", "#1B7068", "#2BA69A", "#4FD1BE"]
+      : ["#E3ECE7", "#B6DDD2", "#64B5A5", "#1F877C", "#0F5C56"];
+
+  const weeks =
+    Array.isArray(data.calendarWeeks) && data.calendarWeeks.length >= 40
+      ? data.calendarWeeks.slice(-53)
+      : buildFallbackCalendarWeeks();
+
+  const cols = weeks.length;
+  const cell = 16;
+  const gap = 4;
+  const step = cell + gap;
+  const gridW = cols * step - gap;
+  const gx = Math.round((1200 - gridW + 32) / 2);
+  const gy = 86;
+  const gridH = 7 * step - gap;
+
+  const flatDays = weeks.flatMap((w) => w.contributionDays || []);
+  const maxCount = Math.max(4, ...flatDays.map((d) => d.contributionCount || 0));
+  const activeDays = flatDays.filter((d) => (d.contributionCount || 0) > 0).length;
+  const peakDay = Math.max(0, ...flatDays.map((d) => d.contributionCount || 0));
+  const avgWeek = Math.round(data.totalContributions / Math.max(1, cols));
+
+  const getLevel = (c) => {
+    if (!c || c <= 0) return 0;
+    const ratio = c / maxCount;
+    if (ratio <= 0.25) return 1;
+    if (ratio <= 0.5) return 2;
+    if (ratio <= 0.75) return 3;
+    return 4;
+  };
+
+  // Cells strictly inside [0..cols-1] x [0..6]
+  const rects = [];
+  for (let w = 0; w < cols; w++) {
+    const days = weeks[w].contributionDays || [];
+    for (let d = 0; d < days.length && d < 7; d++) {
+      const cnt = days[d].contributionCount || 0;
+      const lvl = getLevel(cnt);
+      const x = gx + w * step;
+      const y = gy + d * step;
+      rects.push(
+        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="4" fill="${levels[lvl]}" />`
+      );
+    }
+  }
+
+  // Month labels above grid
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthLabels = [];
+  let lastMonth = -1;
+  for (let w = 0; w < cols; w++) {
+    const firstDate = weeks[w]?.contributionDays?.[0]?.date;
+    if (!firstDate) continue;
+    const m = Number(firstDate.slice(5, 7)) - 1;
+    if (m !== lastMonth && m >= 0 && m < 12) {
+      if (w === 0 || w > 1) {
+        const x = gx + w * step;
+        if (x < gx + gridW - 22) {
+          monthLabels.push(
+            `<text x="${x}" y="${gy - 12}" fill="${t.soft}" class="f-mono" font-size="10.5">${monthNames[m]}</text>`
+          );
+        }
+      }
+      lastMonth = m;
+    }
+  }
+
+  // Strictly-inside-the-grid serpentine snake path (forward row 0->6, return row 6->0 for seamless loop!)
+  const pathPoints = [];
+  const xStart = gx + cell / 2;
+  const xEnd = gx + (cols - 1) * step + cell / 2;
+  for (let r = 0; r < 7; r++) {
+    const y = gy + r * step + cell / 2;
+    if (r % 2 === 0) {
+      pathPoints.push(`${r === 0 ? "M" : "L"} ${xStart} ${y}`);
+      pathPoints.push(`L ${xEnd} ${y}`);
+    } else {
+      pathPoints.push(`L ${xEnd} ${y}`);
+      pathPoints.push(`L ${xStart} ${y}`);
+    }
+  }
+  // Glide strictly along inner bottom-left border back to row 0 col 0 (zero jumping outside grid!)
+  pathPoints.push(`L ${xStart} ${gy + 6 * step + cell / 2}`);
+  pathPoints.push(`L ${xStart} ${gy + cell / 2}`);
+  const snakePath = pathPoints.join(" ");
+
+  const snakeSegments = [
+    { size: 15, opacity: 1, delay: "0s" },
+    { size: 13.5, opacity: 0.86, delay: "-0.1s" },
+    { size: 12, opacity: 0.7, delay: "-0.2s" },
+    { size: 10.5, opacity: 0.54, delay: "-0.3s" },
+    { size: 9, opacity: 0.38, delay: "-0.4s" },
+    { size: 7.5, opacity: 0.24, delay: "-0.5s" },
+    { size: 6, opacity: 0.14, delay: "-0.6s" },
+  ]
+    .map((seg, idx) => {
+      const half = seg.size / 2;
+      const rx = Math.max(2, seg.size * 0.32);
+      return `<g opacity="${seg.opacity}">
+      ${idx === 0 ? `<rect x="-10" y="-10" width="20" height="20" rx="6" fill="${t.warm}" opacity="0.28"/>` : ""}
+      <rect x="${-half}" y="${-half}" width="${seg.size}" height="${seg.size}" rx="${rx}" fill="${t.warm}"${idx === 0 ? ` stroke="#FFF3DF" stroke-opacity="0.7" stroke-width="1"` : ""}/>
+      <animateMotion path="${snakePath}" dur="30s" begin="${seg.delay}" repeatCount="indefinite" />
+    </g>`;
+    })
+    .join("\n");
+
+  const legendX = gx + gridW - 118;
+  const legendChips = levels
+    .map(
+      (col, idx) =>
+        `<rect x="${legendX + 26 + idx * 16}" y="256" width="12" height="12" rx="3" fill="${col}"/>`
+    )
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" fill="none">
+  <defs>
+    <clipPath id="gridClip-${mode}">
+      <rect x="${gx - 1}" y="${gy - 1}" width="${gridW + 2}" height="${gridH + 2}" rx="6"/>
+    </clipPath>
+    <linearGradient id="progGrad-${mode}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.accentDeep}"/>
+      <stop offset="65%" stop-color="${t.accent}"/>
+      <stop offset="100%" stop-color="${t.warm}"/>
+    </linearGradient>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="290.5" rx="22" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="34" y="26" width="6" height="20" rx="3" fill="${t.warm}"/>
+  <text x="52" y="42" fill="${t.ink}" class="f-sans" font-size="16" font-weight="700">365-Day Contribution Matrix</text>
+  <rect x="820" y="22" width="346" height="28" rx="14" fill="${t.accentSoft}" stroke="${t.accent}" stroke-opacity="0.28"/>
+  <text x="993" y="40" text-anchor="middle" fill="${t.accent}" class="f-mono" font-size="10.8" font-weight="700">${data.totalContributions.toLocaleString("en-US")} CONTRIBUTIONS · ${cols} WEEKS · LIVE</text>
+
+  <!-- Month labels -->
+  ${monthLabels.join("\n  ")}
+
+  <!-- Weekday labels -->
+  <text x="${gx - 12}" y="${gy + step + 12}" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">Mon</text>
+  <text x="${gx - 12}" y="${gy + 3 * step + 12}" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">Wed</text>
+  <text x="${gx - 12}" y="${gy + 5 * step + 12}" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">Fri</text>
+
+  <!-- Clipped Grid + Strictly Inside-Border Animated Snake -->
+  <g clip-path="url(#gridClip-${mode})">
+    ${rects.join("\n    ")}
+    ${snakeSegments}
+  </g>
+
+  <!-- Synced Progress Track -->
+  <rect x="${gx}" y="236" width="${gridW}" height="5" rx="2.5" fill="${t.barBg}"/>
+  <rect x="${gx}" y="236" width="0" height="5" rx="2.5" fill="url(#progGrad-${mode})">
+    <animate attributeName="width" values="0;${gridW};0" dur="30s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Footer stats and legend -->
+  <text x="${gx}" y="266" fill="${t.muted}" class="f-mono" font-size="11">ACTIVE DAYS: ${activeDays}/365   ·   PEAK DAY: ${peakDay}   ·   AVG/WEEK: ${avgWeek}</text>
+  <text x="${legendX + 18}" y="266" text-anchor="end" fill="${t.soft}" class="f-mono" font-size="10.5">Less</text>
+  ${legendChips}
+  <text x="${legendX + 110}" y="266" fill="${t.soft}" class="f-mono" font-size="10.5">More</text>
+</svg>`;
+}
+
 function renderStackHeaderSvg(mode) {
   const t = THEMES[mode];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" fill="none">
@@ -758,6 +948,7 @@ async function main() {
     fs.writeFileSync(path.join(OUT_DIR, `activity-${mode}.svg`), renderActivitySvg(mode, data));
     fs.writeFileSync(path.join(OUT_DIR, `projects-${mode}.svg`), renderProjectsSvg(mode, projects));
     fs.writeFileSync(path.join(OUT_DIR, `milestones-${mode}.svg`), renderMilestonesSvg(mode, data));
+    fs.writeFileSync(path.join(OUT_DIR, `contributions-${mode}.svg`), renderContributionsCardSvg(mode, data));
     fs.writeFileSync(path.join(OUT_DIR, `footer-${mode}.svg`), renderFooterSvg(mode, stamp));
   }
 

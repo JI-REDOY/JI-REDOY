@@ -108,9 +108,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JI-REDOY/JI-REDOY/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JI-REDOY/JI-REDOY/output/github-contribution-grid-snake.svg" />
-    <img width="100%" src="https://raw.githubusercontent.com/JI-REDOY/JI-REDOY/output/github-contribution-grid-snake-dark.svg" alt="Contribution grid snake" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg" />
+    <img width="100%" src="./assets/contributions-dark.svg" alt="365-day contribution matrix with strictly inside-grid glowing amber snake" />
   </picture>
 </div>
 
