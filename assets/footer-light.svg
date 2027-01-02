@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="92" viewBox="0 0 1200 92" fill="none">
   <defs>
     <style>
       .f-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif; }
       .f-mono { font-family: ui-monospace, SFMono-Regular, "Fira Code", Menlo, Consolas, monospace; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="1198.5" height="82.5" rx="18" fill="#FFFFFF" stroke="#E2E2E8" stroke-width="1.5"/>
-  <rect x="34" y="30" width="4" height="24" rx="2" fill="#A16207"/>
-  <text x="52" y="39" fill="#0B0B0F" class="f-sans" font-size="14" font-weight="600">Built for clarity, speed, and real users — one clean release at a time.</text>
-  <text x="52" y="59" fill="#7C7C8A" class="f-mono" font-size="10.5">SELF-HOSTED SVGs · AUTO-SYNCED EVERY 6H · 02 JAN 2027 01:24 PM BST</text>
-  <text x="1164" y="47" text-anchor="end" fill="#047857" class="f-mono" font-size="12" font-weight="700">JI REDOY · 2027</text>
+  <rect x="0.75" y="0.75" width="1198.5" height="90.5" rx="20" fill="#FFFFFF" stroke="#D2DFD8" stroke-width="1.5"/>
+  <rect x="34" y="34" width="6" height="24" rx="3" fill="#0F5C56"/>
+  <text x="54" y="42" fill="#0F2622" class="f-sans" font-size="14.5" font-weight="600">“Ship clean products, measure what breaks, and improve one commit at a time.”</text>
+  <text x="54" y="63" fill="#4A645E" class="f-mono" font-size="11">AUTO-GENERATED SELF-HOSTED SVGs · LAST SYNC: 02 Jan 2027 01:18 PM BST</text>
+  <text x="1164" y="51" text-anchor="end" fill="#D9772B" class="f-mono" font-size="12" font-weight="700">JI REDOY · 2027</text>
 </svg>
